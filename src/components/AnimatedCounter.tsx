@@ -25,6 +25,12 @@ export function AnimatedCounter({ value, duration = 1600, className }: AnimatedC
     const [, prefix, numStr, suffix] = match;
     const targetNum = parseInt(numStr, 10);
 
+    // If the counter has already animated (e.g. language or year updated), show new value directly
+    if (hasAnimated.current) {
+      setDisplayValue(valStr);
+      return;
+    }
+
     // Set initial text before scroll trigger
     setDisplayValue(`${prefix}0${suffix}`);
 

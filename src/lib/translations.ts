@@ -1,5 +1,53 @@
 export type Language = "en" | "es" | "de" | "ar" | "ur";
 
+export const EXPERIENCE_START_YEAR = 2024;
+export const DEFAULT_EXPERIENCE_YEARS = 2;
+
+export function getExperienceYears(date: Date = new Date()): number {
+  return Math.max(1, date.getFullYear() - EXPERIENCE_START_YEAR);
+}
+
+function formatYearToken(template: string, years: number, lang: Language): string {
+  const arYearsUnit =
+    lang === "ar"
+      ? years === 1
+        ? "سنة"
+        : years <= 10
+          ? "سنوات"
+          : "سنة"
+      : "";
+
+  return template
+    .replaceAll("{years}", String(years))
+    .replaceAll("{arYearsUnit}", arYearsUnit);
+}
+
+export function applyExperienceYears<T extends (typeof translations)["en"]>(
+  locale: T,
+  years: number,
+  lang: Language
+): T {
+  return {
+    ...locale,
+    hero: {
+      ...locale.hero,
+      bio: formatYearToken(locale.hero.bio, years, lang),
+      expTitle: formatYearToken(locale.hero.expTitle, years, lang),
+      stats: {
+        ...locale.hero.stats,
+        experience: formatYearToken(locale.hero.stats.experience, years, lang),
+      },
+    },
+    techCenter: {
+      ...locale.techCenter,
+      approach: {
+        ...locale.techCenter.approach,
+        stat2Count: formatYearToken(locale.techCenter.approach.stat2Count, years, lang),
+      },
+    },
+  };
+}
+
 export const languages: { code: Language; name: string; flag: string; dir: "ltr" | "rtl" }[] = [
   { code: "en", name: "English", flag: "🇺🇸", dir: "ltr" },
   { code: "es", name: "Español", flag: "🇪🇸", dir: "ltr" },
@@ -26,7 +74,7 @@ export const translations = {
       titlePrefix: "Engineer Who ",
       titleHighlight: "Speaks Business",
       title: "Crafting modern web & mobile experiences.",
-      bio: "I'm a Full Stack Engineer at Samarix with 2+ years of hands-on experience building production apps using React, Next.js, NestJS, and React Native.",
+      bio: "I'm a Full Stack Engineer at Samarix with {years}+ years of hands-on experience building production apps using React, Next.js, NestJS, and React Native.",
       quote1: "“Clean code only matters when it solves the right problem.”",
       quote2: "I help founders turn ideas into scalable products, businesses optimize daily operations, and engineering teams ship dependable software.",
       quote3: "I bring direct communication, thoughtful technical challenge, and engineering shaped around your commercial goals.",
@@ -39,8 +87,8 @@ export const translations = {
       ],
       startConversation: "Start a Conversation",
       viewWork: "View My Work",
-      expTitle: "2+ Years Exp.",
-      expSub: "Building software since 2023",
+      expTitle: "{years}+ Years Exp.",
+      expSub: "Building software since 2024",
       meetTag: "// MEET MUHAMMAD HASHIR",
       quickIntroTitle: "A Quick Introduction",
       quickIntroDesc: "A brief introduction to who I am, my software engineering background, and how I work with client teams.",
@@ -49,7 +97,7 @@ export const translations = {
         projects: "10+",
         projectsLabel: "Projects Delivered",
         projectsSub: "Production web & mobile applications",
-        experience: "2+ Years",
+        experience: "{years}+ Years",
         experienceLabel: "Engineering Experience",
         experienceSub: "Frontend, Backend & Mobile stack",
         quality: "100%",
@@ -234,7 +282,7 @@ export const translations = {
         desc: "I connect product goals with modern frontend, backend, database, and mobile architecture.",
         stat1Count: "10+ Projects",
         stat1Label: "SHIPPED TO PRODUCTION",
-        stat2Count: "2+ Years",
+        stat2Count: "{years}+ Years",
         stat2Label: "PRODUCTION EXPERIENCE",
         stat3Count: "100% Ownership",
         stat3Label: "CONTRACT-BACKED TRANSFER",
@@ -404,7 +452,7 @@ export const translations = {
       titlePrefix: "Ingeniero Que ",
       titleHighlight: "Entiende de Negocios",
       title: "Creando experiencias web y móviles modernas.",
-      bio: "Soy Ingeniero Full Stack en Samarix con más de 2 años de experiencia construyendo aplicaciones con React, Next.js, NestJS y React Native.",
+      bio: "Soy Ingeniero Full Stack en Samarix con más de {years} años de experiencia construyendo aplicaciones con React, Next.js, NestJS y React Native.",
       quote1: "“El código limpio solo importa cuando resuelve el problema correcto.”",
       quote2: "Ayudo a fundadores a convertir ideas en productos escalables, a empresas a optimizar operaciones diarias y a equipos de ingeniería a lanzar software confiable.",
       quote3: "Aporto comunicación directa, desafíos técnicos bien pensados e ingeniería adaptada a sus objetivos comerciales.",
@@ -417,8 +465,8 @@ export const translations = {
       ],
       startConversation: "Iniciar una Conversación",
       viewWork: "Ver Mis Proyectos",
-      expTitle: "+2 Años Exp.",
-      expSub: "Desarrollando software desde 2023",
+      expTitle: "+{years} Años Exp.",
+      expSub: "Desarrollando software desde 2024",
       meetTag: "// CONOCE A MUHAMMAD HASHIR",
       quickIntroTitle: "Una Rápida Presentación",
       quickIntroDesc: "Una breve introducción sobre quién soy, mi experiencia en ingeniería de software y cómo trabajo con equipos de clientes.",
@@ -427,7 +475,7 @@ export const translations = {
         projects: "10+",
         projectsLabel: "Proyectos Entregados",
         projectsSub: "Aplicaciones web y móviles en producción",
-        experience: "+2 Años",
+        experience: "+{years} Años",
         experienceLabel: "Experiencia en Ingeniería",
         experienceSub: "Frontend, Backend y Mobile stack",
         quality: "100%",
@@ -612,7 +660,7 @@ export const translations = {
         desc: "Conecto objetivos de producto con frontend, backend, bases de datos y desarrollo móvil mantenibles.",
         stat1Count: "10+ Proyectos",
         stat1Label: "ENTREGADOS A PRODUCCIÓN",
-        stat2Count: "2+ Años",
+        stat2Count: "{years}+ Años",
         stat2Label: "EXPERIENCIA EN PRODUCCIÓN",
         stat3Count: "100% Responsabilidad",
         stat3Label: "TRANSFERENCIA CONTRACTUAL",
@@ -782,7 +830,7 @@ export const translations = {
       titlePrefix: "Ingenieur Versteht ",
       titleHighlight: "Das Geschäft",
       title: "Moderne Web- & Mobile-Erlebnisse entwickeln.",
-      bio: "Ich bin Full-Stack-Ingenieur bei Samarix mit über 2 Jahren Erfahrung in der Entwicklung von Produktionsanwendungen mit React, Next.js, NestJS und React Native.",
+      bio: "Ich bin Full-Stack-Ingenieur bei Samarix mit über {years} Jahren Erfahrung in der Entwicklung von Produktionsanwendungen mit React, Next.js, NestJS und React Native.",
       quote1: "„Sauberer Code zählt nur, wenn er das richtige Problem löst.“",
       quote2: "Ich helfe Gründern, Ideen in skalierbare Produkte zu verwandeln, Unternehmen ihre Abläufe zu optimieren und Entwicklungsteams verlässliche Software zu liefern.",
       quote3: "Ich biete direkte Kommunikation, durchdachte technische Herausforderungen und auf Ihre Geschäftsziele ausgerichtetes Engineering.",
@@ -795,8 +843,8 @@ export const translations = {
       ],
       startConversation: "Gespräch Starten",
       viewWork: "Meine Arbeiten Ansehen",
-      expTitle: "2+ Jahre Erf.",
-      expSub: "Softwareentwicklung seit 2023",
+      expTitle: "{years}+ Jahre Erf.",
+      expSub: "Softwareentwicklung seit 2024",
       meetTag: "// LERNEN SIE MUHAMMAD HASHIR KENNEN",
       quickIntroTitle: "Eine Kurze Vorstellung",
       quickIntroDesc: "Eine kurze Einführung darüber, wer ich bin, meinen Hintergrund in der Softwareentwicklung und wie ich mit Kundenteams arbeite.",
@@ -805,7 +853,7 @@ export const translations = {
         projects: "10+",
         projectsLabel: "Gelieferte Projekte",
         projectsSub: "Web- und Mobile-Anwendungen in Produktion",
-        experience: "2+ Jahre",
+        experience: "{years}+ Jahre",
         experienceLabel: "Entwicklungserfahrung",
         experienceSub: "Frontend, Backend & Mobile Stack",
         quality: "100%",
@@ -990,7 +1038,7 @@ export const translations = {
         desc: "Ich verbinde Produktziele mit wartbarem Frontend, Backend, Datenbanken und Mobile Development.",
         stat1Count: "10+ Projekte",
         stat1Label: "IN PRODUKTION GELIEFERT",
-        stat2Count: "2+ Jahre",
+        stat2Count: "{years}+ Jahre",
         stat2Label: "PRODUKTIONSERFAHRUNG",
         stat3Count: "100% Eigentum",
         stat3Label: "VERTRAGLICH GESICHERT",
@@ -1160,7 +1208,7 @@ export const translations = {
       titlePrefix: "مهندس يفهم ",
       titleHighlight: "لغة الأعمال",
       title: "بناء تجارب الويب والتطبيقات الحديثة.",
-      bio: "أنا مهندس فول ستاك في Samarix بخبرة تزيد عن سنتين في بناء تطبيقات برمجية باستخدام React وNext.js وNestJS وReact Native.",
+      bio: "أنا مهندس فول ستاك في Samarix بخبرة تزيد عن {years} {arYearsUnit} في بناء تطبيقات برمجية باستخدام React وNext.js وNestJS وReact Native.",
       quote1: "«الكود النظيف يهم فقط عندما يحل المشكلة الصحيحة.»",
       quote2: "أساعد المؤسسين في تحويل الأفكار إلى منتجات قابلة للتوسع، والشركات في تحسين العمليات اليومية، وفرق الهندسة في إطلاق برمجيات موثوقة.",
       quote3: "أقدم تواصلًا مباشرًا، وتحديات تقنية مدروسة، وهندسة مصممة حول أهدافك التجارية.",
@@ -1173,8 +1221,8 @@ export const translations = {
       ],
       startConversation: "ابدأ محادثة",
       viewWork: "عرض أعمالي",
-      expTitle: "+2 سنوات خبرة",
-      expSub: "تطوير البرمجيات منذ 2023",
+      expTitle: "+{years} {arYearsUnit} خبرة",
+      expSub: "تطوير البرمجيات منذ 2024",
       meetTag: "// تعرف على محمد حاشر",
       quickIntroTitle: "مقدمة سريعة",
       quickIntroDesc: "مقدمة موجزة عن نفسي، وخلفيتي في هندسة البرمجيات، وكيفية عملي مع فرق العملاء.",
@@ -1183,7 +1231,7 @@ export const translations = {
         projects: "+10",
         projectsLabel: "مشروع منجز",
         projectsSub: "تطبيقات ويب وجوال في الإنتاج",
-        experience: "+2 سنوات",
+        experience: "+{years} {arYearsUnit}",
         experienceLabel: "خبرة هندسية",
         experienceSub: "تقنيات الواجهة الأمامية والخلفية والجوال",
         quality: "100%",
@@ -1368,7 +1416,7 @@ export const translations = {
         desc: "أربط أهداف المنتج بتنفيذ متكامل ومستدام للواجهات والخلفية وقواعد البيانات والجوال.",
         stat1Count: "+10 مشاريع",
         stat1Label: "تم إطلاقها في الإنتاج",
-        stat2Count: "+2 سنوات",
+        stat2Count: "+{years} {arYearsUnit}",
         stat2Label: "خبرة عملية في الإنتاج",
         stat3Count: "ملكية 100%",
         stat3Label: "تسليم موثق ومستقر",
@@ -1538,7 +1586,7 @@ export const translations = {
       titlePrefix: "انجینئر جو سمجھتا ہے ",
       titleHighlight: "بزنس کی زبان",
       title: "جدید ویب اور موبائل ایپلی کیشنز کی تشکیل۔",
-      bio: "میں Samarix میں فول اسٹیک انجینئر ہوں، جسے React، Next.js، NestJS اور React Native کے ساتھ پروڈکشن ایپس بنانے کا 2 سال سے زائد تجربہ ہے۔",
+      bio: "میں Samarix میں فول اسٹیک انجینئر ہوں، جسے React، Next.js، NestJS اور React Native کے ساتھ پروڈکشن ایپس بنانے کا {years} سال سے زائد تجربہ ہے۔",
       quote1: "“صاف ستھرا کوڈ صرف تب ہی اہم ہے جب وہ صحیح مسئلہ حل کرے۔”",
       quote2: "میں فاؤنڈرز کو آئیڈیاز کو پروڈکٹس میں بدلنے، کاروباروں کو روزمرہ کے کام بہتر بنانے، اور انجینئرنگ ٹیموں کو بہترین سافٹ ویئر تیار کرنے میں مدد دیتا ہوں۔",
       quote3: "میں براہ راست بات چیت، بہترین تکنیکی مشورے، اور آپ کے تجارتی مقاصد کے مطابق انجینئرنگ فراہم کرتا ہوں۔",
@@ -1551,8 +1599,8 @@ export const translations = {
       ],
       startConversation: "بات چیت شروع کریں",
       viewWork: "میرا کام دیکھیں",
-      expTitle: "+2 سالہ تجربہ",
-      expSub: "2023 سے سافٹ ویئر کی تیاری",
+      expTitle: "+{years} سالہ تجربہ",
+      expSub: "2024 سے سافٹ ویئر کی تیاری",
       meetTag: "// محمد حاشر سے ملیں",
       quickIntroTitle: "ایک مختصر تعارف",
       quickIntroDesc: "میرے بارے میں، میری سافٹ ویئر انجینئرنگ کے پس منظر اور کلائنٹ ٹیموں کے ساتھ کام کرنے کے طریقے کے بارے میں ایک مختصر تعارف۔",
@@ -1561,7 +1609,7 @@ export const translations = {
         projects: "+10",
         projectsLabel: "مکمل پراجیکٹس",
         projectsSub: "لائیو ویب اور موبائل ایپس",
-        experience: "+2 سال",
+        experience: "+{years} سال",
         experienceLabel: "انجینئرنگ تجربہ",
         experienceSub: "فرنٹ اینڈ، بیک اینڈ اور موبائل اسٹیک",
         quality: "100%",
@@ -1746,7 +1794,7 @@ export const translations = {
         desc: "میں پروڈکٹ اہداف کو قابلِ اعتماد فرنٹ اینڈ، بیک اینڈ، ڈیٹا بیس اور موبائل ڈیولپمنٹ کے ساتھ جوڑتا ہوں۔",
         stat1Count: "+10 پراجیکٹس",
         stat1Label: "پروڈکشن پر لائیو",
-        stat2Count: "+2 سال",
+        stat2Count: "+{years} سال",
         stat2Label: "پروڈکشن کا تجربہ",
         stat3Count: "100% ذمہ داری",
         stat3Label: "کوالٹی گارنٹیڈ ہینڈ اوور",

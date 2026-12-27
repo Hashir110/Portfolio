@@ -1,7 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { Language, languages, translations } from "@/lib/translations";
+import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import {
+  Language,
+  languages,
+  translations,
+  DEFAULT_EXPERIENCE_YEARS,
+  applyExperienceYears,
+  getExperienceYears,
+} from "@/lib/translations";
 
 type SiteContextValue = {
   isDarkMode: boolean;
@@ -9,6 +16,7 @@ type SiteContextValue = {
   lang: Language;
   changeLanguage: (newLang: Language) => void;
   currentLangObj: (typeof languages)[number];
+  experienceYears: number;
   t: (typeof translations)["en"];
 };
 
@@ -17,6 +25,7 @@ const SiteContext = createContext<SiteContextValue | null>(null);
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [lang, setLang] = useState<Language>("en");
+  const [experienceYears, setExperienceYears] = useState<number>(DEFAULT_EXPERIENCE_YEARS);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -40,6 +49,24 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     if (savedLang && translations[savedLang]) {
       setLang(savedLang);
     }
+
+    let timer: number | undefined;
+    const syncExperienceYears = () => {
+      setExperienceYears(getExperienceYears());
+
+      const now = new Date();
+      const nextNewYear = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 1);
+      const msUntilNewYear = nextNewYear.getTime() - now.getTime();
+      const MAX_TIMEOUT_MS = 2_147_483_647;
+      if (msUntilNewYear > 0 && msUntilNewYear <= MAX_TIMEOUT_MS) {
+        timer = window.setTimeout(syncExperienceYears, msUntilNewYear);
+      }
+    };
+
+    syncExperienceYears();
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -59,12 +86,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("lang", newLang);
   };
 
-  const t = translations[lang] || translations.en;
+  const t = useMemo(
+    () => applyExperienceYears(translations[lang] || translations.en, experienceYears, lang),
+    [lang, experienceYears]
+  );
   const currentLangObj = languages.find((l) => l.code === lang) || languages[0];
 
   return (
     <SiteContext.Provider
-      value={{ isDarkMode, toggleTheme, lang, changeLanguage, currentLangObj, t }}
+      value={{ isDarkMode, toggleTheme, lang, changeLanguage, currentLangObj, experienceYears, t }}
     >
       {children}
     </SiteContext.Provider>

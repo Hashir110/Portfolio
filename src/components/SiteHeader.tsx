@@ -93,8 +93,8 @@ export function SiteHeader() {
           </div>
 
           <a
-            href="/Muhammad Hashir'Resume.pdf"
-            download="Muhammad Hashir'Resume.pdf"
+            href="/Muhammad-Hashir-Resume.pdf"
+            download="Muhammad-Hashir-Resume.pdf"
             className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border hover:border-amber-500/60 text-xs font-semibold whitespace-nowrap transition-all hover:bg-amber-500/10 ${
               isDarkMode ? "border-neutral-700/80 text-neutral-200" : "border-neutral-300 text-neutral-800"
             }`}
@@ -156,8 +156,8 @@ export function SiteHeader() {
             </div>
 
             <a
-              href="/Muhammad-Hashir's Resume.pdf"
-              download="Muhammad-Hashir's Resume.pdf"
+              href="/Muhammad-Hashir-Resume.pdf"
+              download="Muhammad-Hashir-Resume.pdf"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 text-black text-sm font-bold mt-2"
               onClick={() => setIsOpen(false)}
             >

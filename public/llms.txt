@@ -9,7 +9,7 @@ Muhammad Hashir is a Full Stack Software Engineer based in Hyderabad, Sindh, Pak
 - Email: contact@mhhashir.me
 - GitHub: https://github.com/Hashir110
 - LinkedIn: https://www.linkedin.com/in/muhammad-hashir-shaikh-b94854340/
-- Resume: https://mhhashir.me/Muhammad%20Hashir'Resume.pdf
+- Resume: https://mhhashir.me/Muhammad-Hashir-Resume.pdf
 
 ## Core Technical Skills
 - Frontend Development: React 19, Next.js 15 (App Router, Server Actions), TypeScript, JavaScript (ES6+), Tailwind CSS, HTML5, CSS3, Responsive UI/UX

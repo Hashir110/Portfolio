@@ -161,7 +161,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
               >
                 <div className="relative overflow-hidden rounded-[20px] aspect-[4/5] w-full">
                   <img
-                    src="/Me.PNG"
+                    src="/hashir-about.jpg"
                     alt="Muhammad Hashir"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -200,7 +200,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
               isDarkMode ? "bg-neutral-900/90 border-neutral-800" : "bg-neutral-100 border-neutral-200"
             }`}>
               <img
-                src="/Me.PNG"
+                src="/hashir-about.jpg"
                 alt="Muhammad Hashir Video Thumbnail"
                 className="w-full h-full object-cover object-top opacity-40 blur-xs transition-all group-hover:scale-105"
               />
