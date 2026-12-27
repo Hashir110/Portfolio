@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { CaseStudySection } from "@/components/sections/CaseStudySection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
       { id: "about", title: "Muhammad Hashir - Software Engineer" },
       { id: "services", title: "Services | Muhammad Hashir - Software Engineer" },
       { id: "projects", title: "Projects | Muhammad Hashir - Software Engineer" },
+      { id: "case-study", title: "Case Study | Muhammad Hashir - Software Engineer" },
       { id: "experience", title: "Experience | Muhammad Hashir - Software Engineer" },
       { id: "testimonials", title: "Testimonials | Muhammad Hashir - Software Engineer" },
       { id: "skills", title: "Skills | Muhammad Hashir - Software Engineer" },
@@ -54,6 +56,9 @@ export default function HomePage() {
       </div>
       <div id="projects">
         <ProjectsSection />
+      </div>
+      <div id="case-study">
+        <CaseStudySection />
       </div>
       <div id="experience">
         <ExperienceSection />
