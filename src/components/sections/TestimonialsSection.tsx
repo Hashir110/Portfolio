@@ -8,14 +8,14 @@ export function TestimonialsSection() {
   const themeStyles = useThemeStyles(isDarkMode);
 
   return (
-    <section className={`py-24 px-6 border-b border-neutral-800/50 ${themeStyles.background} ${themeStyles.text}`}>
+    <section className={`py-24 px-6 border-b ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">
             {t.testimonials.tag}
           </span>
-          <h2 className={`text-3xl sm:text-5xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
-            {t.testimonials.titlePrefix} <span className="text-indigo-600 dark:text-indigo-300">{t.testimonials.titleHighlight}</span>
+          <h2 className={`font-display text-4xl sm:text-5xl tracking-tight`}>
+            {t.testimonials.titlePrefix} <span className="italic text-gradient-accent">{t.testimonials.titleHighlight}</span>
           </h2>
           <p className={`${themeStyles.muted} text-sm sm:text-base mt-3 max-w-xl mx-auto`}>
             {t.testimonials.subtitle}

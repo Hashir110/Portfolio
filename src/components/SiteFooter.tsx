@@ -55,7 +55,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="border-t border-neutral-800/80 bg-[#080b0e] text-neutral-300 pt-16 pb-12 px-6">
+      <footer className="border-t border-[#26262c] bg-[#0a0a0b] text-neutral-300 pt-16 pb-12 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Top Multi-Column Footer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-neutral-800/80">
@@ -86,7 +86,7 @@ export function SiteFooter() {
                   className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="LinkedIn Profile"
                 >
-                  <Linkedin className="w-4 h-4 text-indigo-500/90" />
+                  <Linkedin className="w-4 h-4 text-indigo-300" />
                 </a>
                 <a
                   href="https://github.com/Hashir110"
@@ -95,56 +95,56 @@ export function SiteFooter() {
                   className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="GitHub Profile"
                 >
-                  <Github className="w-4 h-4 text-indigo-500/90" />
+                  <Github className="w-4 h-4 text-indigo-300" />
                 </a>
                 <a
                   href="mailto:contact@mhhashir.me"
                   className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="Email Contact"
                 >
-                  <Mail className="w-4 h-4 text-indigo-500/90" />
+                  <Mail className="w-4 h-4 text-indigo-300" />
                 </a>
               </div>
             </div>
 
             {/* Column 2: Sitemap (3 cols) */}
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.sitemapTag}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
                 <li>
-                  <a href="#projects" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#projects" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapWork}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#services" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapServices}
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#contact" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapScope}
                   </a>
                 </li>
                 <li>
-                  <a href="#about" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#about" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapAbout}
                   </a>
                 </li>
                 <li>
-                  <a href="#skills" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#skills" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapSkills}
                   </a>
                 </li>
                 <li>
-                  <a href="#blog" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#blog" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapBlog}
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-neutral-400 hover:text-white transition-colors">
+                  <a href="/#contact" className="text-neutral-400 hover:text-white transition-colors">
                     {t.footer.sitemapContact}
                   </a>
                 </li>
@@ -153,7 +153,7 @@ export function SiteFooter() {
 
             {/* Column 3: Contact (2 cols) */}
             <div className="lg:col-span-2 space-y-4">
-              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.contactTag}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-400">
@@ -174,7 +174,7 @@ export function SiteFooter() {
 
             {/* Column 4: Newsletter (3 cols) */}
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.newsletterTag}
               </h4>
               <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
@@ -182,8 +182,8 @@ export function SiteFooter() {
               </p>
 
               {newsletterSubscribed ? (
-                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs flex items-center gap-2 font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-300 flex-shrink-0" />
+                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs flex items-center gap-2 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-300 flex-shrink-0" />
                   <span>{t.footer.subscribedSuccess}</span>
                 </div>
               ) : (

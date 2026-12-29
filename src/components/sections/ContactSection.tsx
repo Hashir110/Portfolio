@@ -64,7 +64,7 @@ export function ContactSection() {
           <div className="lg:col-span-5 space-y-6">
             <div>
               <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">{t.contact.tag}</span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <h2 className="font-display text-4xl sm:text-5xl tracking-tight">
                 {t.contact.title}
               </h2>
               <p className={`${themeStyles.muted} text-sm leading-relaxed mt-3`}>
@@ -112,7 +112,7 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className={`p-8 rounded-2xl ${themeStyles.card} border`}>
+            <div className={`p-8 sm:p-9 rounded-3xl ${themeStyles.card} border`}>
               <form ref={formRef} onSubmit={sendEmail} className="space-y-5">
                 <input type="hidden" name="project_name" value="Portfolio Website Inquiry" />
 
@@ -189,7 +189,7 @@ export function ContactSection() {
         <div className="fixed top-24 right-6 sm:top-24 sm:right-8 rtl:right-auto rtl:left-6 rtl:sm:left-8 z-[100] animate-in fade-in slide-in-from-top-5 duration-300 max-w-sm sm:max-w-md">
           <div className={`p-4 rounded-2xl backdrop-blur-xl border shadow-2xl flex items-center gap-3.5 ${
             isDarkMode
-              ? "bg-[#111718]/95 border-indigo-500/40 text-white shadow-indigo-500/10"
+              ? "bg-[#131316]/95 border-indigo-500/40 text-white shadow-indigo-500/10"
               : "bg-white/95 border-indigo-500/40 text-neutral-900 shadow-xl"
           }`}>
             {toast.type === "success" ? (
@@ -205,13 +205,13 @@ export function ContactSection() {
               <h4 className="text-[11px] font-bold font-mono tracking-wider uppercase text-indigo-600 dark:text-indigo-300">
                 {toast.type === "success" ? "Success" : "Notice"}
               </h4>
-              <p className="text-xs font-medium text-neutral-200 mt-0.5 leading-snug">
+              <p className={`text-xs font-medium mt-0.5 leading-snug ${isDarkMode ? "text-neutral-200" : "text-neutral-700"}`}>
                 {toast.message}
               </p>
             </div>
             <button
               onClick={() => setToast(null)}
-              className="p-1.5 rounded-lg hover:bg-neutral-800/80 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-neutral-500/15 text-neutral-400 hover:text-neutral-700 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

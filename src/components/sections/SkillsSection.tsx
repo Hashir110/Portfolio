@@ -25,26 +25,26 @@ export function SkillsSection() {
   const themeStyles = useThemeStyles(isDarkMode);
 
   return (
-    <section className={`py-24 px-6 border-b border-neutral-800/50 ${themeStyles.background} ${themeStyles.text}`}>
+    <section className={`py-24 px-6 border-b ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16 space-y-3">
           <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-widest uppercase block">
             {t.techCenter.tag}
           </span>
-          <h2 className={`text-3xl sm:text-5xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
-            {t.techCenter.titlePrefix} <span className="text-indigo-600 dark:text-indigo-300">{t.techCenter.titleHighlight}</span>
+          <h2 className={`font-display text-4xl sm:text-5xl tracking-tight`}>
+            {t.techCenter.titlePrefix} <span className="italic text-gradient-accent">{t.techCenter.titleHighlight}</span>
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className={`lg:col-span-4 p-8 sm:p-9 rounded-[2rem] ${themeStyles.techCardBg} flex flex-col justify-between space-y-8 shadow-xl relative overflow-hidden`}>
+          <div className={`lg:col-span-4 p-8 sm:p-9 rounded-3xl ${themeStyles.techCardBg} flex flex-col justify-between space-y-8 shadow-sm relative overflow-hidden`}>
             <div className="space-y-6 relative z-10">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-[11px] font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wide">
                 <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                 <span>{t.techCenter.approach.badge}</span>
               </div>
 
-              <h3 className={`text-2xl sm:text-3xl font-bold tracking-tight leading-[1.25] ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
+              <h3 className={`font-display text-3xl sm:text-4xl leading-[1.2]`}>
                 "{t.techCenter.approach.quotePrefix}<span className="text-indigo-600 dark:text-indigo-300">{t.techCenter.approach.quoteHighlight}</span>{t.techCenter.approach.quoteSuffix}"
               </h3>
 
@@ -54,7 +54,7 @@ export function SkillsSection() {
             </div>
 
             <div className={`space-y-3 pt-6 border-t ${isDarkMode ? "border-neutral-800/80" : "border-neutral-200"} relative z-10`}>
-              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"}`}>
+              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"}`}>
                 <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                   <Rocket className="w-4 h-4" />
                 </div>
@@ -64,7 +64,7 @@ export function SkillsSection() {
                 </div>
               </div>
 
-              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"}`}>
+              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"}`}>
                 <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
@@ -74,7 +74,7 @@ export function SkillsSection() {
                 </div>
               </div>
 
-              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"}`}>
+              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 ${isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"}`}>
                 <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
@@ -86,7 +86,7 @@ export function SkillsSection() {
             </div>
           </div>
 
-          <div className={`lg:col-span-8 p-8 lg:p-10 rounded-[2rem] ${themeStyles.techCardBg} flex flex-col justify-between space-y-10 shadow-xl`}>
+          <div className={`lg:col-span-8 p-8 lg:p-10 rounded-3xl ${themeStyles.techCardBg} flex flex-col justify-between space-y-10 shadow-sm`}>
             <div>
               <div className={`flex items-center gap-3 pb-6 border-b ${isDarkMode ? "border-neutral-800/80" : "border-neutral-200"} mb-8`}>
                 <div className="px-2.5 py-1 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 font-mono font-bold text-xs tracking-wider">
@@ -276,7 +276,7 @@ export function SkillsSection() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <div className={`p-4 rounded-2xl border flex items-center gap-3 text-left rtl:text-right hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                     <Workflow className="w-4 h-4" />
@@ -288,7 +288,7 @@ export function SkillsSection() {
                 </div>
 
                 <div className={`p-4 rounded-2xl border flex items-center gap-3 text-left rtl:text-right hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                     <CheckCircle className="w-4 h-4" />
@@ -300,7 +300,7 @@ export function SkillsSection() {
                 </div>
 
                 <div className={`p-4 rounded-2xl border flex items-center gap-3 text-left rtl:text-right hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                     <Lock className="w-4 h-4" />
@@ -312,7 +312,7 @@ export function SkillsSection() {
                 </div>
 
                 <div className={`p-4 rounded-2xl border flex items-center gap-3 text-left rtl:text-right hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0">
                     <Boxes className="w-4 h-4" />
@@ -332,7 +332,7 @@ export function SkillsSection() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className={`p-4.5 rounded-2xl border flex items-start gap-3.5 hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0 mt-0.5">
                     <Briefcase className="w-4 h-4" />
@@ -345,7 +345,7 @@ export function SkillsSection() {
                 </div>
 
                 <div className={`p-4.5 rounded-2xl border flex items-start gap-3.5 hover:border-indigo-500/40 transition-colors ${
-                  isDarkMode ? "bg-neutral-900/90 border-neutral-800/90" : "bg-neutral-100 border-neutral-200"
+                  isDarkMode ? "bg-[#1a1a1f] border-[#26262c]" : "bg-[#f4f4ef] border-[#e6e6df]"
                 }`}>
                   <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 flex-shrink-0 mt-0.5">
                     <CheckCircle className="w-4 h-4" />
