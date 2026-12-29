@@ -5,10 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { useSite, useThemeStyles } from "@/context/site-context";
 import type { Language } from "@/lib/translations";
 
-const LIVE_URL = "https://quick-resume-ready.vercel.app";
-const SOURCE_URL = "https://github.com/Hashir110/Resume-extension";
+export const LIVE_URL = "https://quick-resume-ready.vercel.app";
+export const SOURCE_URL = "https://github.com/Hashir110/Resume-extension";
 
-type CaseStudyContent = {
+export type CaseStudyContent = {
   tag: string;
   title: string;
   subtitle: string;
@@ -33,7 +33,7 @@ type CaseStudyContent = {
   source: string;
 };
 
-const content: Record<Language, CaseStudyContent> = {
+export const caseStudyContent: Record<Language, CaseStudyContent> = {
   en: {
     tag: "Case Study",
     title: "A Problem I Solved: Job Applications",
@@ -477,7 +477,7 @@ const stack = [
 export function CaseStudySection() {
   const { isDarkMode, lang } = useSite();
   const themeStyles = useThemeStyles(isDarkMode);
-  const c = content[lang] ?? content.en;
+  const c = caseStudyContent[lang] ?? caseStudyContent.en;
 
   const heading = isDarkMode ? "text-neutral-100" : "text-neutral-900";
   const panel = `rounded-2xl border p-6 sm:p-8 ${themeStyles.card}`;
