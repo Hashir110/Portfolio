@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, Github, Smartphone } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Github, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useSite, useThemeStyles } from "@/context/site-context";
 import { projects, type ProjectItem } from "@/lib/projects";
@@ -9,12 +9,12 @@ import { useProjectCopy } from "@/lib/use-project-copy";
 import { CaseStudySection } from "@/components/sections/CaseStudySection";
 import type { Language } from "@/lib/translations";
 
-const labels: Record<Language, { back: string; stack: string; other: string; playStore: string }> = {
-  en: { back: "All projects", stack: "Tech stack", other: "Other projects", playStore: "Live on Google Play Store" },
-  es: { back: "Todos los proyectos", stack: "Tecnologías", other: "Otros proyectos", playStore: "Disponible en Google Play Store" },
-  de: { back: "Alle Projekte", stack: "Technologien", other: "Weitere Projekte", playStore: "Im Google Play Store verfügbar" },
-  ar: { back: "كل المشاريع", stack: "التقنيات", other: "مشاريع أخرى", playStore: "متوفر على متجر Google Play" },
-  ur: { back: "تمام پروجیکٹس", stack: "ٹیک اسٹیک", other: "دیگر پروجیکٹس", playStore: "گوگل پلے اسٹور پر لائیو" },
+const labels: Record<Language, { back: string; stack: string; other: string; playStore: string; features: string }> = {
+  en: { back: "All projects", stack: "Tech stack", other: "Other projects", playStore: "Live on Google Play Store", features: "Key features" },
+  es: { back: "Todos los proyectos", stack: "Tecnologías", other: "Otros proyectos", playStore: "Disponible en Google Play Store", features: "Funciones clave" },
+  de: { back: "Alle Projekte", stack: "Technologien", other: "Weitere Projekte", playStore: "Im Google Play Store verfügbar", features: "Hauptfunktionen" },
+  ar: { back: "كل المشاريع", stack: "التقنيات", other: "مشاريع أخرى", playStore: "متوفر على متجر Google Play", features: "أهم المزايا" },
+  ur: { back: "تمام پروجیکٹس", stack: "ٹیک اسٹیک", other: "دیگر پروجیکٹس", playStore: "گوگل پلے اسٹور پر لائیو", features: "اہم خصوصیات" },
 };
 
 export function ProjectDetail({ project }: { project: ProjectItem }) {
@@ -95,6 +95,22 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
           </div>
         </div>
       </section>
+
+      {project.features && (
+        <section className={`px-6 py-16 border-b ${themeStyles.border}`}>
+          <div className="max-w-5xl mx-auto">
+            <h2 className="font-display text-3xl mb-8">{l.features}</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {(project.features[lang] ?? project.features.en).map((item) => (
+                <li key={item} className={`flex gap-3 p-5 rounded-2xl border text-sm leading-relaxed ${themeStyles.card}`}>
+                  <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-teal-600 dark:text-teal-300" />
+                  <span className={themeStyles.muted}>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* The flagship carries the full write-up */}
       {project.featured && <CaseStudySection />}

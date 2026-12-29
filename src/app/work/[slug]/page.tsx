@@ -12,6 +12,7 @@ export function generateStaticParams() {
 
 const titles: Record<string, string> = {
   "quick-resume-ready": "Quick Resume Ready - AI Job-Application Assistant",
+  "asaan-pos": "ASAAN POS - Rice Wholesale POS & Inventory",
   rozi: "Rozi Web Application",
   "whiterock-companion": "Whiterock Companion App",
   listr: "Listr - Task & Productivity Platform",

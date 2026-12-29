@@ -205,7 +205,7 @@ function StackCard({ project, index, total, progress, onPlayStore }: StackCardPr
             >
               <div className="absolute inset-0 bg-dots opacity-20" />
               <ol className="relative w-full space-y-2.5" dir="ltr">
-                {pipeline.map((stage, i) => (
+                {(project.highlights ?? pipeline).map((stage, i) => (
                   <li
                     key={stage}
                     className="flex items-center gap-3 rounded-xl bg-white/15 border border-white/25 backdrop-blur px-4 py-2.5 text-sm font-medium text-white transition-transform duration-300 group-hover:translate-x-1"

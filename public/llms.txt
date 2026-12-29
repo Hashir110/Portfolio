@@ -26,6 +26,7 @@ Muhammad Hashir is a Full Stack Software Engineer based in Hyderabad, Sindh, Pak
 
 ## Featured Projects
 - [Quick Resume Ready](https://mhhashir.me/work/quick-resume-ready): Chrome extension and Next.js dashboard that turns any job posting into a tailored cover letter and resume with an evidence-grounded, multi-stage AI pipeline. Live: https://quick-resume-ready.vercel.app, source: https://github.com/Hashir110/Resume-extension
+- [ASAAN POS](https://mhhashir.me/work/asaan-pos): POS and inventory PWA built for a rice wholesaler: weight-based billing, shop and warehouse stock, credit ledger, gate passes, daily closing, offline sync, English and Urdu. Live: https://eman-traders.vercel.app/
 - [Rozi Web Application](https://mhhashir.me/projects#rozi): Comprehensive service provider marketplace featuring real-time appointment booking, provider management, and multi-gateway payment integration.
 - [Whiterock Companion App](https://mhhashir.me/projects#whiterock): Cross-platform mobile app engineered for the Whiterock Community, featuring directory lookup, push alerts, and event management.
 - [Listr — Task & Productivity Platform](https://mhhashir.me/projects#listr): Interactive task and list management web application with real-time organization, intuitive workflows, and team productivity tooling.
