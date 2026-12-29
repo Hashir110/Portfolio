@@ -5,10 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { useSite, useThemeStyles } from "@/context/site-context";
 import type { Language } from "@/lib/translations";
 
-const LIVE_URL = "https://quick-resume-ready.vercel.app";
-const SOURCE_URL = "https://github.com/Hashir110/Resume-extension";
+export const LIVE_URL = "https://quick-resume-ready.vercel.app";
+export const SOURCE_URL = "https://github.com/Hashir110/Resume-extension";
 
-type CaseStudyContent = {
+export type CaseStudyContent = {
   tag: string;
   title: string;
   subtitle: string;
@@ -33,7 +33,7 @@ type CaseStudyContent = {
   source: string;
 };
 
-const content: Record<Language, CaseStudyContent> = {
+export const caseStudyContent: Record<Language, CaseStudyContent> = {
   en: {
     tag: "Case Study",
     title: "A Problem I Solved: Job Applications",
@@ -477,7 +477,7 @@ const stack = [
 export function CaseStudySection() {
   const { isDarkMode, lang } = useSite();
   const themeStyles = useThemeStyles(isDarkMode);
-  const c = content[lang] ?? content.en;
+  const c = caseStudyContent[lang] ?? caseStudyContent.en;
 
   const heading = isDarkMode ? "text-neutral-100" : "text-neutral-900";
   const panel = `rounded-2xl border p-6 sm:p-8 ${themeStyles.card}`;
@@ -488,7 +488,7 @@ export function CaseStudySection() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="mb-12 max-w-3xl">
-          <span className="text-xs font-mono text-amber-500 font-semibold tracking-wider uppercase block mb-2">
+          <span className="text-xs font-mono text-teal-700 dark:text-teal-300 font-semibold tracking-wider uppercase block mb-2">
             {c.tag}
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{c.title}</h2>
@@ -506,7 +506,7 @@ export function CaseStudySection() {
               href={SOURCE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-xs font-medium transition-colors hover:border-amber-500/60 ${
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-xs font-medium transition-colors hover:border-teal-500/60 ${
                 isDarkMode ? "border-neutral-700 text-neutral-200" : "border-neutral-300 text-neutral-800"
               }`}
             >
@@ -517,7 +517,7 @@ export function CaseStudySection() {
               href={LIVE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-black text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 text-xs font-semibold transition-colors"
             >
               {c.live}
               <ExternalLink className="w-3.5 h-3.5" />
@@ -528,7 +528,7 @@ export function CaseStudySection() {
         {/* Problem / Solution */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           <div className={panel}>
-            <div className="flex items-center gap-2 mb-4 text-amber-500">
+            <div className="flex items-center gap-2 mb-4 text-teal-700 dark:text-teal-300">
               <AlertTriangle className="w-5 h-5" />
               <h3 className={`text-lg font-bold ${heading}`}>{c.problemTitle}</h3>
             </div>
@@ -536,7 +536,7 @@ export function CaseStudySection() {
             <ol className="space-y-2 mb-4">
               {c.problemSteps.map((step, i) => (
                 <li key={i} className="flex gap-3 text-sm">
-                  <span className="font-mono text-amber-500 text-xs mt-0.5">{i + 1}.</span>
+                  <span className="font-mono text-teal-700 dark:text-teal-300 text-xs mt-0.5">{i + 1}.</span>
                   <span className={themeStyles.muted}>{step}</span>
                 </li>
               ))}
@@ -545,7 +545,7 @@ export function CaseStudySection() {
           </div>
 
           <div className={panel}>
-            <div className="flex items-center gap-2 mb-4 text-amber-500">
+            <div className="flex items-center gap-2 mb-4 text-teal-700 dark:text-teal-300">
               <Zap className="w-5 h-5" />
               <h3 className={`text-lg font-bold ${heading}`}>{c.solutionTitle}</h3>
             </div>
@@ -553,7 +553,7 @@ export function CaseStudySection() {
             <ul className="space-y-2">
               {c.solutionSteps.map((step, i) => (
                 <li key={i} className="flex gap-3 text-sm">
-                  <ArrowRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0 rtl:rotate-180" />
+                  <ArrowRight className="w-4 h-4 text-teal-700 dark:text-teal-300 mt-0.5 shrink-0 rtl:rotate-180" />
                   <span className={themeStyles.muted}>{step}</span>
                 </li>
               ))}
@@ -563,7 +563,7 @@ export function CaseStudySection() {
 
         {/* Honest AI pipeline */}
         <div className={`${panel} mb-8`}>
-          <div className="flex items-center gap-2 mb-3 text-amber-500">
+          <div className="flex items-center gap-2 mb-3 text-teal-700 dark:text-teal-300">
             <ShieldCheck className="w-5 h-5" />
             <h3 className={`text-lg font-bold ${heading}`}>{c.honestyTitle}</h3>
           </div>
@@ -610,7 +610,7 @@ export function CaseStudySection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {c.engineering.map((e) => (
                 <div key={e.title}>
-                  <h4 className="text-sm font-bold text-amber-500 mb-1">{e.title}</h4>
+                  <h4 className="text-sm font-bold text-teal-700 dark:text-teal-300 mb-1">{e.title}</h4>
                   <p className={`${themeStyles.muted} text-xs leading-relaxed`}>{e.desc}</p>
                 </div>
               ))}
@@ -622,7 +622,7 @@ export function CaseStudySection() {
             <ul className="space-y-2 mb-5">
               {c.outcomes.map((o) => (
                 <li key={o} className="flex gap-2 text-sm">
-                  <span className="text-amber-500">•</span>
+                  <span className="text-teal-700 dark:text-teal-300">•</span>
                   <span className={themeStyles.muted}>{o}</span>
                 </li>
               ))}

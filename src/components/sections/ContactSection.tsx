@@ -63,8 +63,8 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <span className="text-xs font-mono text-amber-500 font-semibold tracking-wider uppercase block mb-2">{t.contact.tag}</span>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <span className="text-xs font-mono text-teal-700 dark:text-teal-300 font-semibold tracking-wider uppercase block mb-2">{t.contact.tag}</span>
+              <h2 className="font-display text-4xl sm:text-5xl tracking-tight">
                 {t.contact.title}
               </h2>
               <p className={`${themeStyles.muted} text-sm leading-relaxed mt-3`}>
@@ -74,31 +74,31 @@ export function ContactSection() {
 
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-3">
-                <div className={`p-2.5 rounded-lg text-amber-500 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
+                <div className={`p-2.5 rounded-lg text-teal-700 dark:text-teal-300 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
                   <span className={`text-[11px] font-mono block uppercase ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{t.contact.email}</span>
-                  <a href="mailto:contact@mhhashir.me" className={`text-sm font-bold hover:text-amber-400 transition-colors ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
+                  <a href="mailto:contact@mhhashir.me" className={`text-sm font-bold hover:text-teal-400 transition-colors ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
                     contact@mhhashir.me
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className={`p-2.5 rounded-lg text-amber-500 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
+                <div className={`p-2.5 rounded-lg text-teal-700 dark:text-teal-300 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
                   <Phone className="w-4 h-4" />
                 </div>
                 <div>
                   <span className={`text-[11px] font-mono block uppercase ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{t.contact.phone}</span>
-                  <a href="tel:+923142811181" className={`text-sm font-bold hover:text-amber-400 transition-colors ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
+                  <a href="tel:+923142811181" className={`text-sm font-bold hover:text-teal-400 transition-colors ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
                     +92-314-2811181
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
-                <div className={`p-2.5 rounded-lg text-amber-500 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
+                <div className={`p-2.5 rounded-lg text-teal-700 dark:text-teal-300 ${isDarkMode ? "bg-neutral-800/80" : "bg-neutral-100"}`}>
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className={`p-8 rounded-2xl ${themeStyles.card} border`}>
+            <div className={`p-8 sm:p-9 rounded-3xl ${themeStyles.card} border`}>
               <form ref={formRef} onSubmit={sendEmail} className="space-y-5">
                 <input type="hidden" name="project_name" value="Portfolio Website Inquiry" />
 
@@ -129,7 +129,7 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="John Doe"
-                      className={`w-full px-4 py-3 rounded-xl border focus:border-amber-500 focus:outline-none text-sm transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border focus:border-teal-500 focus:outline-none text-sm transition-colors ${
                         isDarkMode ? "bg-neutral-900/80 border-neutral-800 text-white placeholder:text-neutral-500" : "bg-neutral-50 border-neutral-200 text-neutral-900 placeholder:text-neutral-400"
                       }`}
                     />
@@ -147,7 +147,7 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="john@example.com"
-                      className={`w-full px-4 py-3 rounded-xl border focus:border-amber-500 focus:outline-none text-sm transition-colors ${
+                      className={`w-full px-4 py-3 rounded-xl border focus:border-teal-500 focus:outline-none text-sm transition-colors ${
                         isDarkMode ? "bg-neutral-900/80 border-neutral-800 text-white placeholder:text-neutral-500" : "bg-neutral-50 border-neutral-200 text-neutral-900 placeholder:text-neutral-400"
                       }`}
                     />
@@ -166,7 +166,7 @@ export function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder="Tell me about your project or inquiry..."
-                    className={`w-full px-4 py-3 rounded-xl border focus:border-amber-500 focus:outline-none text-sm transition-colors resize-none ${
+                    className={`w-full px-4 py-3 rounded-xl border focus:border-teal-500 focus:outline-none text-sm transition-colors resize-none ${
                       isDarkMode ? "bg-neutral-900/80 border-neutral-800 text-white placeholder:text-neutral-500" : "bg-neutral-50 border-neutral-200 text-neutral-900 placeholder:text-neutral-400"
                     }`}
                   ></textarea>
@@ -175,7 +175,7 @@ export function ContactSection() {
                 <Button
                   type="submit"
                   disabled={sending}
-                  className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer"
+                  className="w-full py-3 bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer"
                 >
                   {sending ? t.contact.sending : t.contact.send}
                 </Button>
@@ -189,12 +189,12 @@ export function ContactSection() {
         <div className="fixed top-24 right-6 sm:top-24 sm:right-8 rtl:right-auto rtl:left-6 rtl:sm:left-8 z-[100] animate-in fade-in slide-in-from-top-5 duration-300 max-w-sm sm:max-w-md">
           <div className={`p-4 rounded-2xl backdrop-blur-xl border shadow-2xl flex items-center gap-3.5 ${
             isDarkMode
-              ? "bg-[#111718]/95 border-amber-500/40 text-white shadow-amber-500/10"
-              : "bg-white/95 border-amber-500/40 text-neutral-900 shadow-xl"
+              ? "bg-[#131316]/95 border-teal-500/40 text-white shadow-teal-500/10"
+              : "bg-white/95 border-teal-500/40 text-neutral-900 shadow-xl"
           }`}>
             {toast.type === "success" ? (
-              <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex-shrink-0">
-                <CheckCircle className="w-5 h-5 text-amber-400" />
+              <div className="p-2 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-300 flex-shrink-0">
+                <CheckCircle className="w-5 h-5 text-teal-700 dark:text-teal-300" />
               </div>
             ) : (
               <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 flex-shrink-0">
@@ -202,16 +202,16 @@ export function ContactSection() {
               </div>
             )}
             <div className="flex-1 pr-2 rtl:pr-0 rtl:pl-2">
-              <h4 className="text-[11px] font-bold font-mono tracking-wider uppercase text-amber-400">
+              <h4 className="text-[11px] font-bold font-mono tracking-wider uppercase text-teal-700 dark:text-teal-300">
                 {toast.type === "success" ? "Success" : "Notice"}
               </h4>
-              <p className="text-xs font-medium text-neutral-200 mt-0.5 leading-snug">
+              <p className={`text-xs font-medium mt-0.5 leading-snug ${isDarkMode ? "text-neutral-200" : "text-neutral-700"}`}>
                 {toast.message}
               </p>
             </div>
             <button
               onClick={() => setToast(null)}
-              className="p-1.5 rounded-lg hover:bg-neutral-800/80 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-neutral-500/15 text-neutral-400 hover:text-neutral-700 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

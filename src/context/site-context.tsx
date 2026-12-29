@@ -23,7 +23,7 @@ type SiteContextValue = {
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [lang, setLang] = useState<Language>("en");
   const [experienceYears, setExperienceYears] = useState<number>(DEFAULT_EXPERIENCE_YEARS);
 
@@ -31,19 +31,13 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     const savedTheme = localStorage.getItem("theme");
     const savedLang = localStorage.getItem("lang") as Language | null;
 
-    const systemPrefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-
-    if (savedTheme === "light") {
-      setIsDarkMode(false);
-      document.documentElement.classList.remove("dark");
-    } else {
+    // Light is the default; dark only when the visitor chose it.
+    if (savedTheme === "dark") {
       setIsDarkMode(true);
       document.documentElement.classList.add("dark");
-      if (!savedTheme) {
-        localStorage.setItem("theme", "dark");
-      }
+    } else {
+      setIsDarkMode(false);
+      document.documentElement.classList.remove("dark");
     }
 
     if (savedLang && translations[savedLang]) {
@@ -68,6 +62,14 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       if (timer !== undefined) window.clearTimeout(timer);
     };
   }, []);
+
+  // Keep <html lang/dir> in step with the chosen language so RTL (ar, ur) and
+  // screen readers work; the rtl: Tailwind variants depend on this.
+  useEffect(() => {
+    const info = languages.find((l) => l.code === lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = info?.dir ?? "ltr";
+  }, [lang]);
 
   const toggleTheme = () => {
     const newTheme = !isDarkMode;
@@ -107,7 +109,7 @@ export function SiteContainer({ children }: { children: ReactNode }) {
 
   return (
     <div
-      className={`min-h-screen ${themeStyles.background} ${themeStyles.text} transition-colors duration-300 relative selection:bg-amber-500/20 selection:text-amber-400`}
+      className={`min-h-screen ${themeStyles.background} ${themeStyles.text} transition-colors duration-300 relative`}
     >
       {children}
     </div>
@@ -122,19 +124,19 @@ export function useSite() {
 
 export function useThemeStyles(isDarkMode: boolean) {
   return {
-    background: isDarkMode ? "bg-[#0b0f12]" : "bg-[#f8f9fa]",
-    text: isDarkMode ? "text-[#f3f4f6]" : "text-[#111827]",
+    background: isDarkMode ? "bg-[#0a0a0b]" : "bg-[#fafaf7]",
+    text: isDarkMode ? "text-[#f4f4f5]" : "text-[#14141a]",
     card: isDarkMode
-      ? "bg-[#111718] border-neutral-800/80 hover:border-amber-500/30"
-      : "bg-white border-gray-200 shadow-sm",
+      ? "bg-[#131316] border-[#26262c] hover:border-teal-400/40"
+      : "bg-white border-[#e6e6df] shadow-sm hover:border-teal-300",
     testimonialBg: isDarkMode
-      ? "bg-[#111718] border border-neutral-800/80 hover:border-amber-500/30"
-      : "bg-white border border-gray-200 shadow-sm",
+      ? "bg-[#131316] border border-[#26262c] hover:border-teal-400/40"
+      : "bg-white border border-[#e6e6df] shadow-sm hover:border-teal-300",
     techCardBg: isDarkMode
-      ? "bg-[#111718] border border-neutral-800/80"
-      : "bg-white border border-gray-200 shadow-sm",
+      ? "bg-[#131316] border border-[#26262c]"
+      : "bg-white border border-[#e6e6df] shadow-sm",
     muted: isDarkMode ? "text-neutral-400" : "text-neutral-600",
-    border: isDarkMode ? "border-neutral-800/80" : "border-gray-200",
-    header: isDarkMode ? "bg-[#0b0f12]/90 border-neutral-800/60" : "bg-white/90 border-gray-200",
+    border: isDarkMode ? "border-[#26262c]" : "border-[#e6e6df]",
+    header: isDarkMode ? "bg-[#0a0a0b]/80 border-[#26262c]" : "bg-[#fafaf7]/80 border-[#e6e6df]",
   };
 }

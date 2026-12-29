@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteProvider, SiteContainer } from "@/context/site-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 
 const workSans = Work_Sans({
   subsets: ["latin"],
@@ -19,6 +20,9 @@ const openSans = Open_Sans({
   variable: "--font-open-sans",
   weight: ["400", "500", "600"],
 });
+
+// Runs before paint so a saved dark theme never flashes light.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`;
 
 const siteUrl = "https://mhhashir.me";
 
@@ -141,9 +145,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${workSans.variable} ${openSans.variable} antialiased`}
+      suppressHydrationWarning
+      className={`${workSans.variable} ${openSans.variable} antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
           type="application/ld+json"
@@ -153,9 +159,16 @@ export default function RootLayout({
       <body className="font-sans">
         <SiteProvider>
           <SiteContainer>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-teal-700 focus:text-white focus:text-sm focus:font-semibold"
+            >
+              Skip to content
+            </a>
             <SiteHeader />
-            {children}
+            <div id="main">{children}</div>
             <SiteFooter />
+            <MobileCtaBar />
           </SiteContainer>
         </SiteProvider>
       </body>

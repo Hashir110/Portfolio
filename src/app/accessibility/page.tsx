@@ -22,15 +22,15 @@ export default function AccessibilityPage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-amber-500 hover:text-amber-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-teal-700 dark:text-teal-300 hover:text-teal-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             <span>{p.backLink || "Back to Portfolio"}</span>
           </Link>
 
           <div className="flex items-center gap-3 pt-2">
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
-              <Accessibility className="w-7 h-7 text-amber-400" />
+            <div className="p-3 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-300">
+              <Accessibility className="w-7 h-7 text-teal-700 dark:text-teal-300" />
             </div>
             <div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -63,32 +63,32 @@ export default function AccessibilityPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300 font-bold text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-teal-300" />
                   <span>{p.sec2Box1Title}</span>
                 </div>
                 <p className="text-xs text-neutral-400">{p.sec2Box1Desc}</p>
               </div>
 
               <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300 font-bold text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-teal-300" />
                   <span>{p.sec2Box2Title}</span>
                 </div>
                 <p className="text-xs text-neutral-400">{p.sec2Box2Desc}</p>
               </div>
 
               <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300 font-bold text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-teal-300" />
                   <span>{p.sec2Box3Title}</span>
                 </div>
                 <p className="text-xs text-neutral-400">{p.sec2Box3Desc}</p>
               </div>
 
               <div className="p-4 rounded-xl bg-neutral-900/60 border border-neutral-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                <div className="flex items-center gap-2 text-teal-700 dark:text-teal-300 font-bold text-xs">
+                  <CheckCircle2 className="w-4 h-4 text-teal-700 dark:text-teal-300" />
                   <span>{p.sec2Box4Title}</span>
                 </div>
                 <p className="text-xs text-neutral-400">{p.sec2Box4Desc}</p>
@@ -104,7 +104,7 @@ export default function AccessibilityPage() {
             <p className={`${themeStyles.muted}`}>
               {p.sec3Desc}
             </p>
-            <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-mono text-amber-400 inline-block">
+            <div className="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 text-xs font-mono text-teal-700 dark:text-teal-300 inline-block">
               contact@mhhashir.me
             </div>
           </section>
