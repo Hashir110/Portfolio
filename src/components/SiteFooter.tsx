@@ -68,7 +68,7 @@ export function SiteFooter() {
                   alt="Muhammad Hashir Logo"
                   className="h-10 w-auto object-contain rounded-lg"
                 />
-                <span className="font-bold text-lg text-white group-hover:text-amber-400 transition-colors">
+                <span className="font-bold text-lg text-white group-hover:text-indigo-400 transition-colors">
                   Muhammad Hashir
                 </span>
               </Link>
@@ -83,33 +83,33 @@ export function SiteFooter() {
                   href="https://www.linkedin.com/in/muhammad-hashir-shaikh-b94854340/details/recommendations/"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-amber-500/50 hover:bg-amber-500/10 transition-all cursor-pointer"
+                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="LinkedIn Profile"
                 >
-                  <Linkedin className="w-4 h-4 text-amber-500/90" />
+                  <Linkedin className="w-4 h-4 text-indigo-500/90" />
                 </a>
                 <a
                   href="https://github.com/Hashir110"
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-amber-500/50 hover:bg-amber-500/10 transition-all cursor-pointer"
+                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="GitHub Profile"
                 >
-                  <Github className="w-4 h-4 text-amber-500/90" />
+                  <Github className="w-4 h-4 text-indigo-500/90" />
                 </a>
                 <a
                   href="mailto:contact@mhhashir.me"
-                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-amber-500/50 hover:bg-amber-500/10 transition-all cursor-pointer"
+                  className="p-2.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-neutral-400 hover:text-white hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all cursor-pointer"
                   aria-label="Email Contact"
                 >
-                  <Mail className="w-4 h-4 text-amber-500/90" />
+                  <Mail className="w-4 h-4 text-indigo-500/90" />
                 </a>
               </div>
             </div>
 
             {/* Column 2: Sitemap (3 cols) */}
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-mono text-amber-500 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.sitemapTag}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
@@ -153,19 +153,19 @@ export function SiteFooter() {
 
             {/* Column 3: Contact (2 cols) */}
             <div className="lg:col-span-2 space-y-4">
-              <h4 className="text-xs font-mono text-amber-500 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.contactTag}
               </h4>
               <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-400">
                 <li className="text-neutral-300 font-medium">{t.footer.location}</li>
                 <li className="font-mono text-xs">PKT (UTC+5)</li>
                 <li>
-                  <a href="tel:+923142811181" className="hover:text-amber-400 transition-colors font-mono text-xs">
+                  <a href="tel:+923142811181" className="hover:text-indigo-400 transition-colors font-mono text-xs">
                     +92 314 2811181
                   </a>
                 </li>
                 <li className="pt-1">
-                  <a href="mailto:contact@mhhashir.me" className="hover:text-amber-400 transition-colors font-mono text-xs break-all">
+                  <a href="mailto:contact@mhhashir.me" className="hover:text-indigo-400 transition-colors font-mono text-xs break-all">
                     contact@mhhashir.me
                   </a>
                 </li>
@@ -174,7 +174,7 @@ export function SiteFooter() {
 
             {/* Column 4: Newsletter (3 cols) */}
             <div className="lg:col-span-3 space-y-4">
-              <h4 className="text-xs font-mono text-amber-500 font-bold uppercase tracking-wider">
+              <h4 className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-bold uppercase tracking-wider">
                 {t.footer.newsletterTag}
               </h4>
               <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
@@ -182,8 +182,8 @@ export function SiteFooter() {
               </p>
 
               {newsletterSubscribed ? (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs flex items-center gap-2 font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-xs flex items-center gap-2 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-300 flex-shrink-0" />
                   <span>{t.footer.subscribedSuccess}</span>
                 </div>
               ) : (
@@ -195,16 +195,16 @@ export function SiteFooter() {
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder={t.footer.newsletterPlaceholder}
                       required
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:border-amber-500 outline-none transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-xs text-white placeholder-neutral-500 focus:border-indigo-500 outline-none transition-colors"
                     />
                     <button
                       type="submit"
                       disabled={subscribing}
-                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-black font-bold text-xs whitespace-nowrap transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 disabled:opacity-50 text-white dark:text-neutral-950 font-bold text-xs whitespace-nowrap transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       {subscribing ? (
                         <>
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-black" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
                           <span>{t.footer.subscribing}</span>
                         </>
                       ) : (
@@ -246,7 +246,7 @@ export function SiteFooter() {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 p-3 rounded-full bg-amber-500 hover:bg-amber-600 text-black shadow-lg transition-transform hover:scale-105 z-40 cursor-pointer"
+          className="fixed bottom-6 right-6 p-3 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 shadow-lg transition-transform hover:scale-105 z-40 cursor-pointer"
           aria-label="Scroll to top"
         >
           <ChevronUp className="w-4 h-4" />

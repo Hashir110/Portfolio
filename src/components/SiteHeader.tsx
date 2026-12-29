@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   CheckCircle,
@@ -15,54 +16,96 @@ import {
 import { languages } from "@/lib/translations";
 import { useSite, useThemeStyles } from "@/context/site-context";
 
+const RESUME_HREF = "/Muhammad-Hashir-Resume.pdf";
+
 export function SiteHeader() {
   const { isDarkMode, toggleTheme, lang, changeLanguage, currentLangObj, t } = useSite();
   const themeStyles = useThemeStyles(isDarkMode);
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("about");
 
+  // `id` matches the section wrapper ids on the home page.
   const navItems = [
-    { name: t.nav.about, href: "/about" },
-    { name: t.nav.services, href: "/services" },
-    { name: t.nav.work, href: "/projects" },
-    { name: t.nav.experience, href: "/experience" },
-    { name: t.nav.testimonials, href: "/testimonials" },
-    { name: t.nav.skills, href: "/skills" },
-    { name: t.nav.contact, href: "/contact" },
+    { id: "about", name: t.nav.about },
+    { id: "services", name: t.nav.services },
+    { id: "projects", name: t.nav.work },
+    { id: "experience", name: t.nav.experience },
+    { id: "testimonials", name: t.nav.testimonials },
+    { id: "skills", name: t.nav.skills },
+    { id: "contact", name: t.nav.contact },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll-spy: highlight the nav link of the section in view (home page only).
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const ids = ["about", "services", "projects", "experience", "testimonials", "skills", "contact"];
+    const update = () => {
+      const probe = window.scrollY + 160;
+      let current = "about";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= probe) {
+          current = id;
+        }
+      }
+      setActiveId(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [pathname]);
+
+  const linkClass = (id: string) =>
+    `px-3 py-2 text-sm font-medium whitespace-nowrap rounded-full transition-colors ${
+      pathname === "/" && activeId === id
+        ? isDarkMode
+          ? "text-white bg-white/10"
+          : "text-neutral-900 bg-neutral-900/5"
+        : `${themeStyles.muted} hover:text-indigo-600 dark:hover:text-indigo-300`
+    }`;
+
   return (
-    <header className={`sticky top-0 z-50 w-full border-b ${themeStyles.header} backdrop-blur-md transition-all`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20 gap-4">
-        <Link href="/" className="font-semibold text-lg tracking-tight hover:opacity-80 transition-opacity flex items-center gap-2.5 flex-shrink-0">
-          <img
-            src="/logo.jpg"
-            alt="Muhammad Hashir Logo"
-            className="h-9 sm:h-10 w-auto object-contain"
-          />
-          <span className={`font-bold whitespace-nowrap ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Muhammad Hashir</span>
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-all ${
+        scrolled ? themeStyles.header : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 gap-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 flex-shrink-0 hover:opacity-80 transition-opacity"
+        >
+          <img src="/logo.jpg" alt="Muhammad Hashir logo" className="h-8 w-auto object-contain rounded" />
+          <span className="font-display text-xl whitespace-nowrap">Muhammad Hashir</span>
         </Link>
 
-        <nav className="hidden lg:flex items-center space-x-4 xl:space-x-6 rtl:space-x-reverse flex-shrink-0">
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`text-xs xl:text-sm font-medium whitespace-nowrap transition-colors hover:text-amber-500 ${themeStyles.muted}`}
-            >
+            <Link key={item.id} href={`/#${item.id}`} className={linkClass(item.id)}>
               {item.name}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5 flex-shrink-0">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <div className="relative">
             <button
               onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border hover:border-amber-500/60 text-xs font-semibold transition-all cursor-pointer ${
-                isDarkMode ? "border-neutral-700/80 text-neutral-300 hover:bg-neutral-800/60" : "border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer hover:border-indigo-400 ${
+                isDarkMode ? "border-[#26262c] text-neutral-300" : "border-[#e6e6df] text-neutral-800 bg-white"
               }`}
-              aria-label="Language Selector"
+              aria-label="Language selector"
+              aria-expanded={isLangDropdownOpen}
             >
               <span>{currentLangObj.flag}</span>
               <span className="uppercase font-mono">{currentLangObj.code}</span>
@@ -70,7 +113,9 @@ export function SiteHeader() {
             </button>
 
             {isLangDropdownOpen && (
-              <div className={`absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-36 rounded-xl ${themeStyles.card} border border-neutral-700/80 shadow-2xl py-1.5 z-50`}>
+              <div
+                className={`absolute right-0 rtl:left-0 rtl:right-auto mt-2 w-40 rounded-xl ${themeStyles.card} border shadow-xl py-1.5 z-50`}
+              >
                 {languages.map((l) => (
                   <button
                     key={l.code}
@@ -78,14 +123,17 @@ export function SiteHeader() {
                       changeLanguage(l.code);
                       setIsLangDropdownOpen(false);
                     }}
-                    className={`w-full px-3.5 py-2 text-left rtl:text-right text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${lang === l.code ? "text-amber-500 font-bold bg-amber-500/10" : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/80"
-                      }`}
+                    className={`w-full px-3.5 py-2 text-left rtl:text-right text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                      lang === l.code
+                        ? "text-indigo-600 dark:text-indigo-300 font-bold bg-indigo-500/10"
+                        : "hover:bg-neutral-500/10"
+                    }`}
                   >
                     <span className="flex items-center gap-2">
                       <span>{l.flag}</span>
                       <span>{l.name}</span>
                     </span>
-                    {lang === l.code && <CheckCircle className="w-3.5 h-3.5 text-amber-400" />}
+                    {lang === l.code && <CheckCircle className="w-3.5 h-3.5 text-indigo-500" />}
                   </button>
                 ))}
               </div>
@@ -93,19 +141,19 @@ export function SiteHeader() {
           </div>
 
           <a
-            href="/Muhammad-Hashir-Resume.pdf"
-            download="Muhammad-Hashir-Resume.pdf"
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border hover:border-amber-500/60 text-xs font-semibold whitespace-nowrap transition-all hover:bg-amber-500/10 ${
-              isDarkMode ? "border-neutral-700/80 text-neutral-200" : "border-neutral-300 text-neutral-800"
+            href={RESUME_HREF}
+            download
+            className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors hover:border-indigo-400 ${
+              isDarkMode ? "border-[#26262c] text-neutral-200" : "border-[#e6e6df] text-neutral-800 bg-white"
             }`}
           >
-            <Download className="w-3.5 h-3.5 text-amber-500" />
+            <Download className="w-3.5 h-3.5 text-indigo-500" />
             <span>{t.nav.resume}</span>
           </a>
 
           <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-black text-xs font-bold whitespace-nowrap transition-all shadow-sm"
+            href="/#contact"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 text-xs font-bold whitespace-nowrap transition-colors"
           >
             <span>{t.nav.getInTouch}</span>
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -113,15 +161,21 @@ export function SiteHeader() {
 
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-neutral-800/60 text-neutral-400 hover:text-white transition-colors cursor-pointer"
-            aria-label="Toggle Theme"
+            className="p-2 rounded-full hover:bg-neutral-500/10 transition-colors cursor-pointer"
+            aria-label="Toggle theme"
           >
-            {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
+            {isDarkMode ? (
+              <Sun className="w-4 h-4 text-indigo-300" />
+            ) : (
+              <Moon className="w-4 h-4 text-neutral-700" />
+            )}
           </button>
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-neutral-800 text-neutral-300 cursor-pointer"
+            className="lg:hidden p-2 rounded-lg hover:bg-neutral-500/10 cursor-pointer"
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -129,36 +183,23 @@ export function SiteHeader() {
       </div>
 
       {isOpen && (
-        <div className={`lg:hidden ${themeStyles.background} border-b ${themeStyles.border} py-6 px-6`}>
-          <nav className="flex flex-col space-y-4">
+        <div className={`lg:hidden ${themeStyles.background} border-b ${themeStyles.border} py-5 px-6`}>
+          <nav className="flex flex-col gap-1" aria-label="Mobile">
             {navItems.map((item) => (
               <Link
-                key={item.name}
-                href={item.href}
-                className="text-base font-medium hover:text-amber-500 transition-colors"
+                key={item.id}
+                href={`/#${item.id}`}
+                className="px-3 py-2.5 rounded-lg text-base font-medium hover:bg-neutral-500/10 transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 {item.name}
               </Link>
             ))}
 
-            <div className="pt-3 border-t border-neutral-800 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-neutral-400 font-mono w-full mb-1">Language:</span>
-              {languages.map((l) => (
-                <button
-                  key={l.code}
-                  onClick={() => changeLanguage(l.code)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${lang === l.code ? "bg-amber-500 text-black" : "text-neutral-300 bg-neutral-800"}`}
-                >
-                  {l.flag} {l.name}
-                </button>
-              ))}
-            </div>
-
             <a
-              href="/Muhammad-Hashir-Resume.pdf"
-              download="Muhammad-Hashir-Resume.pdf"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 text-black text-sm font-bold mt-2"
+              href={RESUME_HREF}
+              download
+              className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400 text-white dark:text-neutral-950 text-sm font-bold"
               onClick={() => setIsOpen(false)}
             >
               <Download className="w-4 h-4" />

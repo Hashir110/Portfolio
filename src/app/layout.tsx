@@ -1,24 +1,27 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Work_Sans, Open_Sans } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SiteProvider, SiteContainer } from "@/context/site-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-const workSans = Work_Sans({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-work-sans",
-  weight: ["400", "600", "700"],
+  variable: "--font-inter",
 });
 
-const openSans = Open_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-open-sans",
-  weight: ["400", "500", "600"],
+  variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
 });
+
+// Runs before paint so a saved dark theme never flashes light.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`;
 
 const siteUrl = "https://mhhashir.me";
 
@@ -141,9 +144,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${workSans.variable} ${openSans.variable} antialiased`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
           type="application/ld+json"

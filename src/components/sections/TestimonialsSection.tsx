@@ -11,11 +11,11 @@ export function TestimonialsSection() {
     <section className={`py-24 px-6 border-b border-neutral-800/50 ${themeStyles.background} ${themeStyles.text}`}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <span className="text-xs font-mono text-amber-500 font-semibold tracking-wider uppercase block mb-2">
+          <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">
             {t.testimonials.tag}
           </span>
           <h2 className={`text-3xl sm:text-5xl font-black tracking-tight ${isDarkMode ? "text-white" : "text-neutral-900"}`}>
-            {t.testimonials.titlePrefix} <span className="text-amber-400">{t.testimonials.titleHighlight}</span>
+            {t.testimonials.titlePrefix} <span className="text-indigo-600 dark:text-indigo-300">{t.testimonials.titleHighlight}</span>
           </h2>
           <p className={`${themeStyles.muted} text-sm sm:text-base mt-3 max-w-xl mx-auto`}>
             {t.testimonials.subtitle}
@@ -31,11 +31,11 @@ export function TestimonialsSection() {
                   <img
                     src="/saeed.png"
                     alt={t.testimonials.items[0].name}
-                    className="w-14 h-14 rounded-full object-cover border-2 border-amber-500/40 ring-2 ring-amber-500/20 shadow-md"
+                    className="w-14 h-14 rounded-full object-cover border-2 border-indigo-500/40 ring-2 ring-indigo-500/20 shadow-md"
                   />
                   <div>
                     <h3 className={`text-lg font-bold leading-snug ${isDarkMode ? "text-white" : "text-neutral-900"}`}>{t.testimonials.items[0].name}</h3>
-                    <span className="text-xs font-medium text-amber-400 block">{t.testimonials.items[0].role}</span>
+                    <span className="text-xs font-medium text-indigo-600 dark:text-indigo-300 block">{t.testimonials.items[0].role}</span>
                     <p className={`text-xs ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{t.testimonials.items[0].company}</p>
                   </div>
                 </div>
@@ -44,11 +44,11 @@ export function TestimonialsSection() {
                   href="https://www.linkedin.com/in/muhammad-hashir-shaikh-b94854340/details/recommendations/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-medium text-amber-400 transition-colors"
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-medium text-indigo-600 dark:text-indigo-300 transition-colors"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-amber-400" />
+                  <Linkedin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                   <span>{t.testimonials.verified}</span>
-                  <ExternalLink className="w-3 h-3 text-amber-400/80" />
+                  <ExternalLink className="w-3 h-3 text-indigo-400/80" />
                 </a>
               </div>
 
@@ -77,11 +77,11 @@ export function TestimonialsSection() {
                   <img
                     src="/bhai.jpg"
                     alt={t.testimonials.items[1].name}
-                    className="w-11 h-11 rounded-full object-cover border border-amber-500/40 ring-1 ring-amber-500/20 shadow-sm"
+                    className="w-11 h-11 rounded-full object-cover border border-indigo-500/40 ring-1 ring-indigo-500/20 shadow-sm"
                   />
                   <div>
                     <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>{t.testimonials.items[1].name}</h4>
-                    <span className="text-[11px] text-amber-400 font-medium">{t.testimonials.items[1].role}</span>
+                    <span className="text-[11px] text-indigo-600 dark:text-indigo-300 font-medium">{t.testimonials.items[1].role}</span>
                     <p className={`text-[11px] ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{t.testimonials.items[1].company}</p>
                   </div>
                 </div>
@@ -90,11 +90,11 @@ export function TestimonialsSection() {
                   href="https://www.linkedin.com/in/muhammad-hashir-shaikh-b94854340/details/recommendations/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-medium text-amber-400 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-medium text-indigo-600 dark:text-indigo-300 transition-colors shrink-0"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-amber-400" />
+                  <Linkedin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                   <span>{t.testimonials.verified}</span>
-                  <ExternalLink className="w-3 h-3 text-amber-400/80" />
+                  <ExternalLink className="w-3 h-3 text-indigo-400/80" />
                 </a>
               </div>
             </div>
@@ -112,11 +112,11 @@ export function TestimonialsSection() {
                   <img
                     src="/eeiyan.png"
                     alt={t.testimonials.items[2].name}
-                    className="w-11 h-11 rounded-full object-cover border border-amber-500/40 ring-1 ring-amber-500/20 shadow-sm"
+                    className="w-11 h-11 rounded-full object-cover border border-indigo-500/40 ring-1 ring-indigo-500/20 shadow-sm"
                   />
                   <div>
                     <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>{t.testimonials.items[2].name}</h4>
-                    <span className="text-[11px] text-amber-400 font-medium">{t.testimonials.items[2].role}</span>
+                    <span className="text-[11px] text-indigo-600 dark:text-indigo-300 font-medium">{t.testimonials.items[2].role}</span>
                     <p className={`text-[11px] ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{t.testimonials.items[2].company}</p>
                   </div>
                 </div>
@@ -125,11 +125,11 @@ export function TestimonialsSection() {
                   href="https://www.linkedin.com/in/muhammad-hashir-shaikh-b94854340/details/recommendations/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs font-medium text-amber-400 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-xs font-medium text-indigo-600 dark:text-indigo-300 transition-colors shrink-0"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-amber-400" />
+                  <Linkedin className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                   <span>{t.testimonials.verified}</span>
-                  <ExternalLink className="w-3 h-3 text-amber-400/80" />
+                  <ExternalLink className="w-3 h-3 text-indigo-400/80" />
                 </a>
               </div>
             </div>

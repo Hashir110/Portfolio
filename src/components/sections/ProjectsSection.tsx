@@ -103,12 +103,12 @@ export function ProjectsSection() {
   return (
     <section className={`py-24 px-6 border-b border-neutral-800/50 relative ${themeStyles.background} ${themeStyles.text}`}>
       {toast && (
-        <div className="fixed top-24 right-6 sm:top-24 sm:right-8 z-[100] max-w-md bg-neutral-900 border border-amber-500/50 text-neutral-100 p-4 rounded-xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
-          <div className="p-2 rounded-lg bg-amber-500/20 text-amber-400 mt-0.5 shrink-0">
+        <div className="fixed top-24 right-6 sm:top-24 sm:right-8 z-[100] max-w-md bg-neutral-900 border border-indigo-500/50 text-neutral-100 p-4 rounded-xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
+          <div className="p-2 rounded-lg bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 mt-0.5 shrink-0">
             <Smartphone className="w-5 h-5" />
           </div>
           <div className="flex-1 text-xs leading-relaxed">
-            <p className="font-bold text-amber-400 text-sm mb-1">{toast.title}</p>
+            <p className="font-bold text-indigo-600 dark:text-indigo-300 text-sm mb-1">{toast.title}</p>
             <p className="text-neutral-300">{toast.message}</p>
           </div>
           <button
@@ -124,7 +124,7 @@ export function ProjectsSection() {
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <span className="text-xs font-mono text-amber-500 font-semibold tracking-wider uppercase block mb-2">{t.portfolio.tag}</span>
+            <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">{t.portfolio.tag}</span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
               {t.portfolio.title}
             </h2>
@@ -136,7 +136,7 @@ export function ProjectsSection() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${activeCategory === cat
-                  ? "bg-amber-500 text-black font-bold shadow-sm"
+                  ? "bg-indigo-600 dark:bg-indigo-400 text-white dark:text-neutral-950 font-bold shadow-sm"
                   : isDarkMode ? "text-neutral-400 hover:text-white" : "text-neutral-600 hover:text-neutral-900"
                   }`}
               >
@@ -162,7 +162,7 @@ export function ProjectsSection() {
                 </div>
 
                 <CardHeader className="p-6 pb-2">
-                  <CardTitle className="text-lg font-bold group-hover:text-amber-400 transition-colors">
+                  <CardTitle className="text-lg font-bold group-hover:text-indigo-400 transition-colors">
                     {project.title}
                   </CardTitle>
                   <CardDescription className={`${themeStyles.muted} text-xs leading-relaxed mt-2`}>
@@ -215,7 +215,7 @@ export function ProjectsSection() {
                 {project.isPlayStore ? (
                   <Button
                     size="sm"
-                    className="bg-amber-500 hover:bg-amber-600 text-black font-semibold text-xs gap-1.5 rounded-lg ml-auto rtl:ml-0 rtl:mr-auto"
+                    className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 font-semibold text-xs gap-1.5 rounded-lg ml-auto rtl:ml-0 rtl:mr-auto"
                     onClick={() => {
                       const messages: Record<string, { title: string; message: string }> = {
                         ur: {
@@ -249,7 +249,7 @@ export function ProjectsSection() {
                 ) : project.liveUrl ? (
                   <Button
                     size="sm"
-                    className="bg-amber-500 hover:bg-amber-600 text-black font-semibold text-xs gap-1.5 rounded-lg ml-auto rtl:ml-0 rtl:mr-auto"
+                    className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 font-semibold text-xs gap-1.5 rounded-lg ml-auto rtl:ml-0 rtl:mr-auto"
                     onClick={() => window.open(project.liveUrl, "_blank")}
                   >
                     <span>{t.portfolio.liveDemo}</span>

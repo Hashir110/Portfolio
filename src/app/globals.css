@@ -2,87 +2,104 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Light Theme (default) */
+/* Design tokens. Light is the default theme; .dark overrides. */
 :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 47.4% 11.2%;
+  --background: #fafaf7;
+  --foreground: #14141a;
+  --surface: #ffffff;
+  --surface-muted: #f1f1ec;
+  --line: #e6e6df;
+  --muted-text: #5b5b66;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent-contrast: #ffffff;
+  --ring: #4f46e5;
 
-  --primary: 38 92% 50%;
-  --primary-foreground: 210 40% 98%;
-
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-
-  --destructive: 0 100% 50%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 38 92% 50%;
-
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 47.4% 11.2%;
+  /* Used by the ui/* components (shadcn-style tokens) */
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1ec;
+  --secondary-foreground: #14141a;
+  --muted: #f1f1ec;
+  --muted-foreground: #5b5b66;
+  --card: #ffffff;
+  --card-foreground: #14141a;
+  --border: #e6e6df;
+  --input: #e6e6df;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
 }
 
-/* Dark Theme */
 .dark {
-  --background: oklch(0.12 0.015 250);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.16 0.015 250);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.75 0.18 55);
-  --primary-foreground: oklch(0.12 0 0);
-  --secondary: oklch(0.22 0.015 250);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.22 0.015 250);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.25 0.02 250);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.25 0.02 250);
-  --input: oklch(0.25 0.02 250);
-  --ring: oklch(0.75 0.18 55);
+  --background: #0a0a0b;
+  --foreground: #f4f4f5;
+  --surface: #131316;
+  --surface-muted: #1a1a1f;
+  --line: #26262c;
+  --muted-text: #a1a1aa;
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent-contrast: #0a0a0b;
+  --ring: #818cf8;
+
+  --primary: #818cf8;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1a1a1f;
+  --secondary-foreground: #f4f4f5;
+  --muted: #1a1a1f;
+  --muted-foreground: #a1a1aa;
+  --card: #131316;
+  --card-foreground: #f4f4f5;
+  --border: #26262c;
+  --input: #26262c;
+  --destructive: #f87171;
+  --destructive-foreground: #0a0a0b;
 }
 
-/* Mone Custom Utility Classes */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @layer utilities {
-  .stroke-text-dark {
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.18);
-    color: transparent;
-  }
-  
-  .stroke-text-light {
-    -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.15);
-    color: transparent;
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
-  .text-gradient-amber {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+  .text-accent {
+    color: var(--accent);
+  }
+
+  .bg-accent-solid {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .bg-accent-soft {
+    background-color: var(--accent-soft);
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #db2777 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .glass-panel-dark {
-    background: rgba(18, 24, 38, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .dark .text-gradient-accent {
+    background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 60%, #f9a8d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  .glass-panel-light {
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+  /* Soft dotted background used behind hero */
+  .bg-dots {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }
 
@@ -94,39 +111,49 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(217, 119, 6, 0.3);
+  background: rgba(99, 102, 241, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(217, 119, 6, 0.6);
+  background: rgba(99, 102, 241, 0.6);
 }
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(128, 128, 128, 0.06);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.4);
+  background: rgba(99, 102, 241, 0.4);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.8);
+  background: rgba(99, 102, 241, 0.8);
 }
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(245, 158, 11, 0.4) transparent;
+  scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
-
-
-
-
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
