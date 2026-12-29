@@ -21,7 +21,15 @@ import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { useSite, useThemeStyles } from "@/context/site-context";
 
 export function SkillsSection() {
-  const { isDarkMode, t } = useSite();
+  const { isDarkMode, t, lang } = useSite();
+  const skAll = {
+    en: { web: "Web Applications", core: "Core Logic & Type Safety", design: "Design Systems & Styling", ui: "UI Component Framework", api: "Scalable Backend APIs", db: "Relational Database", rt: "Backend & Realtime DB", test: "API Testing & Integration", cross: "Cross-Platform Apps", mobile: "Mobile Toolchain & Deployment", vcs: "Version Control & Workflow", eco: "Ecosystem Tooling" },
+    es: { web: "Aplicaciones web", core: "Lógica central y tipado seguro", design: "Sistemas de diseño y estilos", ui: "Framework de componentes UI", api: "APIs backend escalables", db: "Base de datos relacional", rt: "Backend y base de datos en tiempo real", test: "Pruebas e integración de APIs", cross: "Apps multiplataforma", mobile: "Herramientas móviles y despliegue", vcs: "Control de versiones y flujo de trabajo", eco: "Herramientas del ecosistema" },
+    de: { web: "Webanwendungen", core: "Kernlogik & Typsicherheit", design: "Designsysteme & Styling", ui: "UI-Komponenten-Framework", api: "Skalierbare Backend-APIs", db: "Relationale Datenbank", rt: "Backend & Echtzeit-Datenbank", test: "API-Tests & Integration", cross: "Plattformübergreifende Apps", mobile: "Mobile Toolchain & Deployment", vcs: "Versionskontrolle & Workflow", eco: "Ökosystem-Tools" },
+    ar: { web: "تطبيقات الويب", core: "المنطق الأساسي وأمان الأنواع", design: "أنظمة التصميم والتنسيق", ui: "إطار عمل مكونات الواجهة", api: "واجهات خلفية قابلة للتوسع", db: "قاعدة بيانات علائقية", rt: "الواجهة الخلفية وقاعدة بيانات لحظية", test: "اختبار الواجهات البرمجية وربطها", cross: "تطبيقات متعددة المنصات", mobile: "أدوات الموبايل والنشر", vcs: "التحكم بالإصدارات وسير العمل", eco: "أدوات المنظومة" },
+    ur: { web: "ویب ایپلیکیشنز", core: "بنیادی لاجک اور ٹائپ سیفٹی", design: "ڈیزائن سسٹمز اور اسٹائلنگ", ui: "UI کمپوننٹ فریم ورک", api: "قابلِ توسیع بیک اینڈ APIs", db: "ریلیشنل ڈیٹا بیس", rt: "بیک اینڈ اور ریئل ٹائم ڈیٹا بیس", test: "API ٹیسٹنگ اور انٹیگریشن", cross: "کراس پلیٹ فارم ایپس", mobile: "موبائل ٹول چین اور ڈپلائمنٹ", vcs: "ورژن کنٹرول اور ورک فلو", eco: "ایکو سسٹم ٹولنگ" },
+  };
+  const sk = skAll[lang as keyof typeof skAll] ?? skAll.en;
   const themeStyles = useThemeStyles(isDarkMode);
 
   return (
@@ -118,7 +126,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>React.js & Next.js</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Web Applications</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.web}</span>
                       </div>
                     </div>
 
@@ -128,7 +136,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>JavaScript & TypeScript</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Core Logic & Type Safety</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.core}</span>
                       </div>
                     </div>
 
@@ -140,7 +148,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Tailwind CSS & CSS</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Design Systems & Styling</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.design}</span>
                       </div>
                     </div>
 
@@ -150,7 +158,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Bootstrap</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>UI Component Framework</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.ui}</span>
                       </div>
                     </div>
                   </div>
@@ -173,7 +181,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>NestJS</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Scalable Backend APIs</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.api}</span>
                       </div>
                     </div>
 
@@ -183,7 +191,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>PostgreSQL</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Relational Database</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.db}</span>
                       </div>
                     </div>
 
@@ -195,7 +203,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Supabase</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Backend & Realtime DB</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.rt}</span>
                       </div>
                     </div>
 
@@ -205,7 +213,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Postman</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>API Testing & Integration</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.test}</span>
                       </div>
                     </div>
                   </div>
@@ -231,7 +239,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>React Native</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Cross-Platform Apps</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.cross}</span>
                       </div>
                     </div>
 
@@ -241,7 +249,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Expo</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Mobile Toolchain & Deployment</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.mobile}</span>
                       </div>
                     </div>
 
@@ -251,7 +259,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Git, GitHub & Desktop</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Version Control & Workflow</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.vcs}</span>
                       </div>
                     </div>
 
@@ -261,7 +269,7 @@ export function SkillsSection() {
                       </div>
                       <div>
                         <h4 className={`text-sm font-bold ${isDarkMode ? "text-white" : "text-neutral-900"}`}>Frameworks & Libraries</h4>
-                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>Ecosystem Tooling</span>
+                        <span className={`text-xs block ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>{sk.eco}</span>
                       </div>
                     </div>
                   </div>
