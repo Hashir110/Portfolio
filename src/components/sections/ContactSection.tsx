@@ -7,7 +7,14 @@ import emailjs from "@emailjs/browser";
 import { useSite, useThemeStyles } from "@/context/site-context";
 
 export function ContactSection() {
-  const { isDarkMode, t } = useSite();
+  const { isDarkMode, t, lang } = useSite();
+  const ph = ({
+    en: { name: "John Doe", message: "Tell me about your project or inquiry..." },
+    es: { name: "Juan Pérez", message: "Cuéntame sobre tu proyecto o consulta..." },
+    de: { name: "Max Mustermann", message: "Erzähl mir von deinem Projekt oder deiner Anfrage..." },
+    ar: { name: "محمد أحمد", message: "أخبرني عن مشروعك أو استفسارك..." },
+    ur: { name: "احمد علی", message: "اپنے پروجیکٹ یا سوال کے بارے میں بتائیں..." },
+  } as Record<string, { name: string; message: string }>)[lang] ?? { name: "John Doe", message: "Tell me about your project or inquiry..." };
   const themeStyles = useThemeStyles(isDarkMode);
   const formRef = useRef<HTMLFormElement>(null);
   const [sending, setSending] = useState(false);
@@ -128,7 +135,7 @@ export function ContactSection() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      placeholder="John Doe"
+                      placeholder={ph.name}
                       className={`w-full px-4 py-3 rounded-xl border focus:border-teal-500 focus:outline-none text-sm transition-colors ${
                         isDarkMode ? "bg-neutral-900/80 border-neutral-800 text-white placeholder:text-neutral-500" : "bg-neutral-50 border-neutral-200 text-neutral-900 placeholder:text-neutral-400"
                       }`}
@@ -165,7 +172,7 @@ export function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    placeholder="Tell me about your project or inquiry..."
+                    placeholder={ph.message}
                     className={`w-full px-4 py-3 rounded-xl border focus:border-teal-500 focus:outline-none text-sm transition-colors resize-none ${
                       isDarkMode ? "bg-neutral-900/80 border-neutral-800 text-white placeholder:text-neutral-500" : "bg-neutral-50 border-neutral-200 text-neutral-900 placeholder:text-neutral-400"
                     }`}
