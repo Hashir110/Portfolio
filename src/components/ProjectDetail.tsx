@@ -26,8 +26,8 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
   const related = projects.filter((p) => p.id !== project.id).slice(0, 3);
 
   const primaryBtn =
-    "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 text-sm font-semibold transition-colors";
-  const ghostBtn = `inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border text-sm font-semibold transition-colors hover:border-indigo-400 ${
+    "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 text-sm font-semibold transition-colors";
+  const ghostBtn = `inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border text-sm font-semibold transition-colors hover:border-teal-400 ${
     isDarkMode ? "border-[#26262c]" : "border-[#d8d8cf] bg-white"
   }`;
   const tagClass = `text-xs border ${
@@ -40,13 +40,13 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
         <div className="max-w-5xl mx-auto">
           <Link
             href="/#projects"
-            className={`inline-flex items-center gap-1.5 text-sm ${themeStyles.muted} hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors mb-8`}
+            className={`inline-flex items-center gap-1.5 text-sm ${themeStyles.muted} hover:text-teal-700 dark:hover:text-teal-300 transition-colors mb-8`}
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {l.back}
           </Link>
 
-          <span className="block text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase mb-3">
+          <span className="block text-xs font-mono text-teal-700 dark:text-teal-300 font-semibold tracking-wider uppercase mb-3">
             {copy.localizedCategory}
           </span>
           <h1 className="font-display text-4xl sm:text-6xl leading-[1.05] tracking-tight mb-5">{copy.title}</h1>
@@ -69,7 +69,7 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
             )}
             {project.isPlayStore && (
               <span className={`${ghostBtn} cursor-default`}>
-                <Smartphone className="w-4 h-4 text-indigo-500" />
+                <Smartphone className="w-4 h-4 text-teal-500" />
                 {l.playStore}
               </span>
             )}
@@ -111,14 +111,14 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
                   href={`/work/${p.slug}`}
                   className={`group rounded-2xl border p-5 transition-all hover:-translate-y-0.5 ${themeStyles.card}`}
                 >
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-teal-700 dark:text-teal-300">
                     {c.localizedCategory}
                   </span>
-                  <h3 className="font-bold mt-1 mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+                  <h3 className="font-bold mt-1 mb-2 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
                     {c.title}
                   </h3>
                   <p className={`${themeStyles.muted} text-xs line-clamp-2`}>{c.description}</p>
-                  <ArrowRight className="w-4 h-4 mt-3 text-indigo-500 rtl:rotate-180" />
+                  <ArrowRight className="w-4 h-4 mt-3 text-teal-500 rtl:rotate-180" />
                 </Link>
               );
             })}

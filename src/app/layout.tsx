@@ -1,24 +1,24 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Work_Sans, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteProvider, SiteContainer } from "@/context/site-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileCtaBar } from "@/components/MobileCtaBar";
 
-const inter = Inter({
+const workSans = Work_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-work-sans",
+  weight: ["400", "600", "700"],
 });
 
-const instrumentSerif = Instrument_Serif({
+const openSans = Open_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-display",
-  weight: "400",
-  style: ["normal", "italic"],
+  variable: "--font-open-sans",
+  weight: ["400", "500", "600"],
 });
 
 // Runs before paint so a saved dark theme never flashes light.
@@ -146,7 +146,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${workSans.variable} ${openSans.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -161,7 +161,7 @@ export default function RootLayout({
           <SiteContainer>
             <a
               href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-indigo-600 focus:text-white focus:text-sm focus:font-semibold"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-teal-700 focus:text-white focus:text-sm focus:font-semibold"
             >
               Skip to content
             </a>

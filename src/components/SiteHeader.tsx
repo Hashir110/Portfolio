@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useScroll } from "framer-motion";
 import {
   ChevronDown,
   CheckCircle,
@@ -25,6 +26,7 @@ export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
   const [activeId, setActiveId] = useState("about");
 
   // `id` matches the section wrapper ids on the home page.
@@ -71,16 +73,25 @@ export function SiteHeader() {
         ? isDarkMode
           ? "text-white bg-white/10"
           : "text-neutral-900 bg-neutral-900/5"
-        : `${themeStyles.muted} hover:text-indigo-600 dark:hover:text-indigo-300`
+        : `${themeStyles.muted} hover:text-teal-700 dark:hover:text-teal-300`
     }`;
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full border-b backdrop-blur-xl transition-all ${
-        scrolled ? themeStyles.header : "border-transparent bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 gap-4">
+    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pointer-events-none">
+      {/* Floating glass bar: page content scrolls underneath and stays visible through the blur */}
+      <div
+        className={`pointer-events-auto relative max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 gap-4 rounded-full border backdrop-blur-xl transition-all duration-300 ${
+          isDarkMode
+            ? `bg-[#0a0a0b]/60 border-white/10 ${scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.5)] bg-[#0a0a0b]/75" : ""}`
+            : `bg-white/60 border-black/5 ${scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.08)] bg-white/80" : ""}`
+        }`}
+      >
+        {/* Reading progress */}
+        <motion.span
+          aria-hidden
+          style={{ scaleX: scrollYProgress }}
+          className="absolute left-6 right-6 bottom-0 h-[2px] origin-left rtl:origin-right rounded-full bg-gradient-to-r from-teal-500 to-cyan-400"
+        />
         <Link
           href="/"
           className="flex items-center gap-2.5 flex-shrink-0 hover:opacity-80 transition-opacity"
@@ -101,7 +112,7 @@ export function SiteHeader() {
           <div className="relative">
             <button
               onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer hover:border-indigo-400 ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer hover:border-teal-400 ${
                 isDarkMode ? "border-[#26262c] text-neutral-300" : "border-[#e6e6df] text-neutral-800 bg-white"
               }`}
               aria-label="Language selector"
@@ -125,7 +136,7 @@ export function SiteHeader() {
                     }}
                     className={`w-full px-3.5 py-2 text-left rtl:text-right text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
                       lang === l.code
-                        ? "text-indigo-600 dark:text-indigo-300 font-bold bg-indigo-500/10"
+                        ? "text-teal-700 dark:text-teal-300 font-bold bg-teal-500/10"
                         : "hover:bg-neutral-500/10"
                     }`}
                   >
@@ -133,7 +144,7 @@ export function SiteHeader() {
                       <span>{l.flag}</span>
                       <span>{l.name}</span>
                     </span>
-                    {lang === l.code && <CheckCircle className="w-3.5 h-3.5 text-indigo-500" />}
+                    {lang === l.code && <CheckCircle className="w-3.5 h-3.5 text-teal-500" />}
                   </button>
                 ))}
               </div>
@@ -143,17 +154,17 @@ export function SiteHeader() {
           <a
             href={RESUME_HREF}
             download
-            className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors hover:border-indigo-400 ${
+            className={`hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold whitespace-nowrap transition-colors hover:border-teal-400 ${
               isDarkMode ? "border-[#26262c] text-neutral-200" : "border-[#e6e6df] text-neutral-800 bg-white"
             }`}
           >
-            <Download className="w-3.5 h-3.5 text-indigo-500" />
+            <Download className="w-3.5 h-3.5 text-teal-500" />
             <span>{t.nav.resume}</span>
           </a>
 
           <Link
             href="/#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 text-xs font-bold whitespace-nowrap transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 text-xs font-bold whitespace-nowrap transition-colors"
           >
             <span>{t.nav.getInTouch}</span>
             <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -165,7 +176,7 @@ export function SiteHeader() {
             aria-label="Toggle theme"
           >
             {isDarkMode ? (
-              <Sun className="w-4 h-4 text-indigo-300" />
+              <Sun className="w-4 h-4 text-teal-300" />
             ) : (
               <Moon className="w-4 h-4 text-neutral-700" />
             )}
@@ -183,7 +194,11 @@ export function SiteHeader() {
       </div>
 
       {isOpen && (
-        <div className={`lg:hidden ${themeStyles.background} border-b ${themeStyles.border} py-5 px-6`}>
+        <div
+          className={`pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2 rounded-3xl border backdrop-blur-xl py-4 px-5 ${
+            isDarkMode ? "bg-[#0a0a0b]/90 border-white/10" : "bg-white/90 border-black/5"
+          }`}
+        >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {navItems.map((item) => (
               <Link
@@ -199,7 +214,7 @@ export function SiteHeader() {
             <a
               href={RESUME_HREF}
               download
-              className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400 text-white dark:text-neutral-950 text-sm font-bold"
+              className="mt-3 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-teal-700 dark:bg-teal-400 text-white dark:text-neutral-950 text-sm font-bold"
               onClick={() => setIsOpen(false)}
             >
               <Download className="w-4 h-4" />

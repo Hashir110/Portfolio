@@ -22,15 +22,15 @@ export default function TermsPage() {
         <div className="space-y-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-300 hover:text-indigo-400 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-teal-700 dark:text-teal-300 hover:text-teal-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             <span>{p.backLink || "Back to Portfolio"}</span>
           </Link>
 
           <div className="flex items-center gap-3 pt-2">
-            <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300">
-              <Scale className="w-7 h-7 text-indigo-600 dark:text-indigo-300" />
+            <div className="p-3 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-300">
+              <Scale className="w-7 h-7 text-teal-700 dark:text-teal-300" />
             </div>
             <div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -64,7 +64,7 @@ export default function TermsPage() {
             <p className={`${themeStyles.muted}`}>
               {p.sec2Desc}
             </p>
-            <ul className="space-y-2 text-neutral-300 pl-4 rtl:pl-0 rtl:pr-4 list-disc marker:text-indigo-500">
+            <ul className="space-y-2 text-neutral-300 pl-4 rtl:pl-0 rtl:pr-4 list-disc marker:text-teal-500">
               <li><strong className="text-white">{p.sec2Item1Title}</strong>{p.sec2Item1Desc}</li>
               <li><strong className="text-white">{p.sec2Item2Title}</strong>{p.sec2Item2Desc}</li>
             </ul>
@@ -98,7 +98,7 @@ export default function TermsPage() {
             <p className={`${themeStyles.muted}`}>
               {p.sec5Desc}
             </p>
-            <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-xs font-mono text-indigo-600 dark:text-indigo-300 inline-block">
+            <div className="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 text-xs font-mono text-teal-700 dark:text-teal-300 inline-block">
               contact@mhhashir.me
             </div>
           </section>

@@ -127,11 +127,11 @@ export function useThemeStyles(isDarkMode: boolean) {
     background: isDarkMode ? "bg-[#0a0a0b]" : "bg-[#fafaf7]",
     text: isDarkMode ? "text-[#f4f4f5]" : "text-[#14141a]",
     card: isDarkMode
-      ? "bg-[#131316] border-[#26262c] hover:border-indigo-400/40"
-      : "bg-white border-[#e6e6df] shadow-sm hover:border-indigo-300",
+      ? "bg-[#131316] border-[#26262c] hover:border-teal-400/40"
+      : "bg-white border-[#e6e6df] shadow-sm hover:border-teal-300",
     testimonialBg: isDarkMode
-      ? "bg-[#131316] border border-[#26262c] hover:border-indigo-400/40"
-      : "bg-white border border-[#e6e6df] shadow-sm hover:border-indigo-300",
+      ? "bg-[#131316] border border-[#26262c] hover:border-teal-400/40"
+      : "bg-white border border-[#e6e6df] shadow-sm hover:border-teal-300",
     techCardBg: isDarkMode
       ? "bg-[#131316] border border-[#26262c]"
       : "bg-white border border-[#e6e6df] shadow-sm",

@@ -34,7 +34,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
           transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
         };
 
-  const socialClass = `p-3 rounded-full border transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 ${
+  const socialClass = `p-3 rounded-full border transition-colors hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 ${
     isDarkMode ? "border-[#26262c] text-neutral-400" : "border-[#e6e6df] text-neutral-600 bg-white"
   }`;
 
@@ -55,7 +55,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full bg-indigo-500/15 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full bg-teal-500/15 blur-3xl"
       />
 
       <div className="relative max-w-6xl mx-auto">
@@ -66,8 +66,8 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
               {...fadeUp(0)}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold ${
                 isDarkMode
-                  ? "border-indigo-400/25 bg-indigo-400/10 text-indigo-300"
-                  : "border-indigo-200 bg-indigo-50 text-indigo-700"
+                  ? "border-teal-400/25 bg-teal-400/10 text-teal-300"
+                  : "border-teal-200 bg-teal-50 text-teal-800"
               }`}
             >
               <span className="relative flex h-2 w-2">
@@ -82,7 +82,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
               className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight"
             >
               {t.hero.titlePrefix}
-              <span className="italic text-gradient-accent">{t.hero.titleHighlight}</span>
+              <span className="text-gradient-accent">{t.hero.titleHighlight}</span>
             </motion.h1>
 
             <motion.p {...fadeUp(0.16)} className={`text-base sm:text-lg leading-relaxed max-w-xl ${themeStyles.muted}`}>
@@ -91,19 +91,19 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
 
             <motion.p
               {...fadeUp(0.22)}
-              className="flex flex-wrap items-center gap-x-2 text-sm font-mono font-medium text-indigo-600 dark:text-indigo-300"
+              className="flex flex-wrap items-center gap-x-2 text-sm font-mono font-medium text-teal-700 dark:text-teal-300"
             >
               <span className={themeStyles.muted}>{t.hero.specialization}:</span>
               <span>
                 {text}
-                <Cursor cursorStyle="|" cursorColor="#6366f1" />
+                <Cursor cursorStyle="|" cursorColor="#14b8a6" />
               </span>
             </motion.p>
 
             <motion.div {...fadeUp(0.3)} className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/#contact"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-lg shadow-indigo-500/20"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 font-semibold text-sm transition-all hover:-translate-y-0.5 shadow-lg shadow-teal-500/20"
               >
                 <span>{t.hero.startConversation}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
@@ -111,12 +111,12 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
 
               <Link
                 href="/#projects"
-                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border font-semibold text-sm transition-colors hover:border-indigo-400 ${
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border font-semibold text-sm transition-colors hover:border-teal-400 ${
                   isDarkMode ? "border-[#26262c] text-neutral-100" : "border-[#d8d8cf] text-neutral-900 bg-white"
                 }`}
               >
                 <span>{t.hero.viewWork}</span>
-                <ArrowUpRight className="w-4 h-4 text-indigo-500" />
+                <ArrowUpRight className="w-4 h-4 text-teal-500" />
               </Link>
 
               <div className="flex items-center gap-2 ltr:ml-1 rtl:mr-1">
@@ -153,7 +153,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
             <div className="relative w-full max-w-[340px]">
               <div
                 aria-hidden
-                className="absolute -inset-3 rounded-[36px] bg-gradient-to-tr from-indigo-500/30 via-violet-500/20 to-pink-500/20 blur-2xl"
+                className="absolute -inset-3 rounded-[36px] bg-gradient-to-tr from-teal-500/30 via-emerald-500/20 to-cyan-500/20 blur-2xl"
               />
               <div
                 className={`relative p-2 rounded-[30px] border ${
@@ -167,7 +167,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-x-3 bottom-3 p-3 rounded-2xl backdrop-blur-md bg-black/55 border border-white/10 flex items-center gap-3 text-white">
-                    <div className="p-2 rounded-xl bg-indigo-400/20 text-indigo-200">
+                    <div className="p-2 rounded-xl bg-teal-400/20 text-teal-200">
                       <BadgeCheck className="w-5 h-5" />
                     </div>
                     <div className="flex flex-col">
@@ -183,7 +183,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
 
         {showVideoIntro && (
           <div className="mt-20 max-w-3xl mx-auto text-center space-y-5">
-            <span className="font-mono text-xs font-semibold tracking-widest text-indigo-600 dark:text-indigo-300 uppercase">
+            <span className="font-mono text-xs font-semibold tracking-widest text-teal-700 dark:text-teal-300 uppercase">
               {t.hero.meetTag}
             </span>
             <h3 className="font-display text-4xl">{t.hero.quickIntroTitle}</h3>
@@ -199,7 +199,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
                 className="w-full h-full object-cover object-top opacity-40 blur-sm"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
-                <div className="w-16 h-16 rounded-full bg-indigo-500/30 border border-indigo-300/50 flex items-center justify-center backdrop-blur-md">
+                <div className="w-16 h-16 rounded-full bg-teal-500/30 border border-teal-300/50 flex items-center justify-center backdrop-blur-md">
                   <Video className="w-7 h-7" />
                 </div>
                 <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-black/40">

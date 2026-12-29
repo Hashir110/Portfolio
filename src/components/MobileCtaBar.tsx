@@ -23,12 +23,12 @@ export function MobileCtaBar() {
             isDarkMode ? "border-[#26262c]" : "border-[#d8d8cf] bg-white"
           }`}
         >
-          <Download className="w-4 h-4 text-indigo-500" />
+          <Download className="w-4 h-4 text-teal-500" />
           {t.nav.resume}
         </a>
         <Link
           href="/#contact"
-          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400 text-white dark:text-neutral-950 text-sm font-bold"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-teal-700 dark:bg-teal-400 text-white dark:text-neutral-950 text-sm font-bold"
         >
           {t.nav.getInTouch}
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />

@@ -1,22 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ArrowUpRight, ExternalLink, Github, Smartphone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github, Smartphone, X } from "lucide-react";
 import { useSite, useThemeStyles } from "@/context/site-context";
 import { projects, type ProjectItem } from "@/lib/projects";
 import { useProjectCopy } from "@/lib/use-project-copy";
 import { caseStudyContent } from "@/components/sections/CaseStudySection";
 import type { Language } from "@/lib/translations";
 
-const labels: Record<Language, { featured: string; readCase: string; details: string; moreWork: string }> = {
-  en: { featured: "Featured project", readCase: "Read the case study", details: "View details", moreWork: "More work" },
-  es: { featured: "Proyecto destacado", readCase: "Leer el caso de estudio", details: "Ver detalles", moreWork: "Más trabajos" },
-  de: { featured: "Hauptprojekt", readCase: "Fallstudie lesen", details: "Details ansehen", moreWork: "Weitere Arbeiten" },
-  ar: { featured: "مشروع مميز", readCase: "اقرأ دراسة الحالة", details: "عرض التفاصيل", moreWork: "المزيد من الأعمال" },
-  ur: { featured: "نمایاں پروجیکٹ", readCase: "کیس اسٹڈی پڑھیں", details: "تفصیل دیکھیں", moreWork: "مزید کام" },
+const labels: Record<Language, { featured: string; readCase: string; details: string; scroll: string }> = {
+  en: { featured: "Featured", readCase: "Read the case study", details: "View details", scroll: "Scroll to explore" },
+  es: { featured: "Destacado", readCase: "Leer el caso de estudio", details: "Ver detalles", scroll: "Desplázate para explorar" },
+  de: { featured: "Highlight", readCase: "Fallstudie lesen", details: "Details ansehen", scroll: "Zum Entdecken scrollen" },
+  ar: { featured: "مميز", readCase: "اقرأ دراسة الحالة", details: "عرض التفاصيل", scroll: "مرّر للاستكشاف" },
+  ur: { featured: "نمایاں", readCase: "کیس اسٹڈی پڑھیں", details: "تفصیل دیکھیں", scroll: "دیکھنے کے لیے اسکرول کریں" },
 };
 
 const playStoreMessages: Record<Language, { title: string; message: string }> = {
@@ -42,136 +48,212 @@ const playStoreMessages: Record<Language, { title: string; message: string }> = 
   },
 };
 
-export function ProjectsSection() {
+function hostOf(url?: string) {
+  if (!url) return "";
+  try {
+    return new URL(url).host;
+  } catch {
+    return "";
+  }
+}
+
+interface StackCardProps {
+  project: ProjectItem;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  onPlayStore: () => void;
+}
+
+/** One card of the stack. It sticks under the nav and shrinks slightly as the next card slides over it. */
+function StackCard({ project, index, total, progress, onPlayStore }: StackCardProps) {
   const { isDarkMode, t, lang } = useSite();
   const themeStyles = useThemeStyles(isDarkMode);
   const copyFor = useProjectCopy();
   const reduceMotion = useReducedMotion();
+  const copy = copyFor(project);
   const l = labels[lang] ?? labels.en;
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [toast, setToast] = useState<{ title: string; message: string } | null>(null);
 
-  const featured = projects.find((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
-  const filtered = activeCategory === "All" ? others : others.filter((p) => p.category === activeCategory);
-
-  const tagClass = `text-[10px] border ${
-    isDarkMode
-      ? "border-[#26262c] text-neutral-300 bg-[#1a1a1f]"
-      : "border-[#e6e6df] text-neutral-700 bg-neutral-100"
-  }`;
+  const targetScale = 1 - (total - index) * 0.035;
+  const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
+  const num = String(index + 1).padStart(2, "0");
+  const pipeline = (caseStudyContent[lang] ?? caseStudyContent.en).pipeline;
 
   const primaryBtn =
-    "inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-400 dark:hover:bg-indigo-300 text-white dark:text-neutral-950 text-xs font-semibold transition-colors";
-  const ghostBtn = `inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-semibold transition-colors hover:border-indigo-400 ${
-    isDarkMode ? "border-[#26262c]" : "border-[#d8d8cf] bg-white"
+    "inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 dark:bg-teal-400 dark:hover:bg-teal-300 text-white dark:text-neutral-950 text-sm font-semibold transition-colors";
+  const ghostBtn = `inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border text-sm font-semibold transition-colors hover:border-teal-500 ${
+    isDarkMode ? "border-white/15" : "border-black/10 bg-white"
   }`;
 
-  const reveal = (i: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 20 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-40px" },
-          transition: { duration: 0.5, delay: Math.min(i, 5) * 0.06, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  return (
+    <div
+      className="md:sticky mb-8 md:mb-[clamp(5rem,16vh,9rem)] last:mb-0"
+      style={{ top: `calc(6rem + ${index * 16}px)` }}
+    >
+      <motion.article
+        style={reduceMotion ? undefined : { scale, transformOrigin: "top center" }}
+        className={`group relative overflow-hidden rounded-[2rem] border grid grid-cols-1 md:grid-cols-12 md:min-h-[460px] ${themeStyles.card} ${
+          isDarkMode ? "shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]" : "shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)]"
+        }`}
+      >
+        {/* soft glow */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 ltr:-right-24 rtl:-left-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl"
+        />
+
+        {/* Copy */}
+        <div className="relative md:col-span-5 p-7 sm:p-10 flex flex-col">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="font-mono text-sm font-semibold text-teal-700 dark:text-teal-300">
+              {num}
+              <span className="text-neutral-400"> / {String(total).padStart(2, "0")}</span>
+            </span>
+            <span className={`h-px flex-1 ${isDarkMode ? "bg-white/10" : "bg-black/10"}`} />
+            <span
+              className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
+                project.featured
+                  ? "bg-teal-700 text-white dark:bg-teal-400 dark:text-neutral-950"
+                  : isDarkMode
+                    ? "bg-white/10 text-neutral-200"
+                    : "bg-black/5 text-neutral-700"
+              }`}
+            >
+              {project.featured ? l.featured : copy.localizedCategory}
+            </span>
+          </div>
+
+          <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] mb-4">{copy.title}</h3>
+          <p className={`${themeStyles.muted} text-sm sm:text-base leading-relaxed mb-6`}>{copy.description}</p>
+
+          <div className="flex flex-wrap gap-1.5 mb-8">
+            {project.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="outline"
+                className={`text-[11px] border ${
+                  isDarkMode ? "border-white/10 text-neutral-300 bg-white/5" : "border-black/10 text-neutral-700 bg-black/[0.03]"
+                }`}
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
+
+          <div className="mt-auto flex flex-wrap gap-3">
+            <Link href={`/work/${project.slug}`} className={primaryBtn}>
+              {project.featured ? l.readCase : l.details}
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
+            {project.isPlayStore ? (
+              <button type="button" onClick={onPlayStore} className={`${ghostBtn} cursor-pointer`}>
+                <Smartphone className="w-4 h-4" />
+                Play Store
+              </button>
+            ) : project.liveUrl ? (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
+                {t.portfolio.liveDemo}
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            ) : null}
+            {project.codeUrl && (
+              <a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
+                <Github className="w-4 h-4" />
+                {t.portfolio.source}
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* Visual */}
+        <div className="relative md:col-span-7 p-4 sm:p-6 md:p-8 md:ltr:pl-0 md:rtl:pr-0 flex items-center">
+          {project.image ? (
+            <Link
+              href={`/work/${project.slug}`}
+              aria-label={copy.title}
+              className={`relative block w-full overflow-hidden rounded-2xl border ${
+                isDarkMode ? "border-white/10 bg-[#0d0d10]" : "border-black/10 bg-white"
+              }`}
+            >
+              {/* browser chrome */}
+              <div
+                className={`flex items-center gap-2 px-4 py-2.5 border-b ${
+                  isDarkMode ? "border-white/10 bg-white/[0.04]" : "border-black/5 bg-black/[0.03]"
+                }`}
+                dir="ltr"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                <span className="ml-3 flex-1 truncate rounded-md px-3 py-0.5 text-[11px] font-mono text-neutral-500 bg-black/5 dark:bg-white/5">
+                  {hostOf(project.liveUrl) || copy.title}
+                </span>
+              </div>
+              <div className="aspect-[16/10] overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={copy.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </div>
+            </Link>
+          ) : (
+            <div
+              aria-hidden
+              className="relative w-full min-h-[300px] rounded-2xl overflow-hidden bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-600 p-6 sm:p-8 flex items-center"
+            >
+              <div className="absolute inset-0 bg-dots opacity-20" />
+              <ol className="relative w-full space-y-2.5" dir="ltr">
+                {pipeline.map((stage, i) => (
+                  <li
+                    key={stage}
+                    className="flex items-center gap-3 rounded-xl bg-white/15 border border-white/25 backdrop-blur px-4 py-2.5 text-sm font-medium text-white transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ marginInlineStart: `${i % 2 === 0 ? 0 : 24}px`, transitionDelay: `${i * 40}ms` }}
+                  >
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/25 text-[11px] font-mono">
+                      {i + 1}
+                    </span>
+                    {stage}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
+export function ProjectsSection() {
+  const { isDarkMode, t, lang } = useSite();
+  const themeStyles = useThemeStyles(isDarkMode);
+  const l = labels[lang] ?? labels.en;
+  const [toast, setToast] = useState<{ title: string; message: string } | null>(null);
+
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
 
   const showPlayStore = () => {
     setToast(playStoreMessages[lang] ?? playStoreMessages.en);
     setTimeout(() => setToast(null), 6000);
   };
 
-  const renderCard = (project: ProjectItem, i: number) => {
-    const copy = copyFor(project);
-    return (
-      <motion.article
-        key={project.id}
-        {...reveal(i)}
-        className={`group flex flex-col rounded-3xl border overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl ${themeStyles.card}`}
-      >
-        <Link href={`/work/${project.slug}`} className="block">
-          <div className={`relative overflow-hidden aspect-video ${isDarkMode ? "bg-[#1a1a1f]" : "bg-neutral-100"}`}>
-            <img
-              src={project.image}
-              alt={copy.title}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span className="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-black/55 text-white backdrop-blur">
-              {copy.localizedCategory}
-            </span>
-          </div>
-        </Link>
-
-        <div className="flex flex-col flex-1 p-6">
-          <h3 className="text-lg font-bold leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
-            <Link href={`/work/${project.slug}`}>{copy.title}</Link>
-          </h3>
-          <p className={`${themeStyles.muted} text-xs leading-relaxed mt-2 line-clamp-3`}>{copy.description}</p>
-
-          <div className="flex flex-wrap gap-1.5 mt-4">
-            {project.tags.map((tag) => (
-              <Badge key={tag} variant="outline" className={tagClass}>
-                {tag}
-              </Badge>
-            ))}
-          </div>
-
-          <div className="mt-auto pt-6 flex items-center gap-3">
-            <Link
-              href={`/work/${project.slug}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300 hover:underline"
-            >
-              {l.details}
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-            </Link>
-
-            {project.isPlayStore ? (
-              <button
-                type="button"
-                onClick={showPlayStore}
-                className={`${primaryBtn} ltr:ml-auto rtl:mr-auto cursor-pointer`}
-              >
-                <Smartphone className="w-3.5 h-3.5" />
-                <span>Play Store</span>
-              </button>
-            ) : project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${primaryBtn} ltr:ml-auto rtl:mr-auto`}
-              >
-                <span>{t.portfolio.liveDemo}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            ) : (
-              <span className="ltr:ml-auto rtl:mr-auto text-xs text-neutral-500">{t.portfolio.comingSoon}</span>
-            )}
-          </div>
-        </div>
-      </motion.article>
-    );
-  };
-
-  const featuredCopy = featured ? copyFor(featured) : null;
-  const pipeline = (caseStudyContent[lang] ?? caseStudyContent.en).pipeline;
-
   return (
     <section
-      className={`py-24 px-6 border-b relative ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}
+      className={`py-24 px-4 sm:px-6 border-b relative ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}
     >
       {toast && (
         <div
           role="status"
-          className="fixed top-24 right-6 sm:right-8 z-[100] max-w-md bg-neutral-900 border border-indigo-400/50 text-neutral-100 p-4 rounded-2xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300"
+          className="fixed top-24 right-6 sm:right-8 z-[100] max-w-md bg-neutral-900 border border-teal-400/50 text-neutral-100 p-4 rounded-2xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300"
         >
-          <div className="p-2 rounded-lg bg-indigo-400/20 text-indigo-300 mt-0.5 shrink-0">
+          <div className="p-2 rounded-lg bg-teal-400/20 text-teal-300 mt-0.5 shrink-0">
             <Smartphone className="w-5 h-5" />
           </div>
           <div className="flex-1 text-xs leading-relaxed">
-            <p className="font-bold text-indigo-300 text-sm mb-1">{toast.title}</p>
+            <p className="font-bold text-teal-300 text-sm mb-1">{toast.title}</p>
             <p className="text-neutral-300">{toast.message}</p>
           </div>
           <button
@@ -185,105 +267,30 @@ export function ProjectsSection() {
       )}
 
       <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
-          <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">
-            {t.portfolio.tag}
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl tracking-tight">{t.portfolio.title}</h2>
-        </div>
-
-        {/* Flagship project */}
-        {featured && featuredCopy && (
-          <motion.article
-            {...reveal(0)}
-            className={`mb-14 grid grid-cols-1 lg:grid-cols-2 rounded-3xl border overflow-hidden ${themeStyles.card}`}
-          >
-            <div className="p-8 sm:p-10 flex flex-col justify-center">
-              <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 mb-5">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-                {l.featured}
-              </span>
-              <h3 className="font-display text-3xl sm:text-4xl leading-tight mb-3">{featuredCopy.title}</h3>
-              <p className={`${themeStyles.muted} text-sm leading-relaxed mb-5`}>{featuredCopy.description}</p>
-              <div className="flex flex-wrap gap-1.5 mb-7">
-                {featured.tags.map((tag) => (
-                  <Badge key={tag} variant="outline" className={tagClass}>
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <Link href={`/work/${featured.slug}`} className={primaryBtn}>
-                  {l.readCase}
-                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                </Link>
-                {featured.liveUrl && (
-                  <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
-                    {t.portfolio.liveDemo}
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                )}
-                {featured.codeUrl && (
-                  <a href={featured.codeUrl} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
-                    <Github className="w-3.5 h-3.5" />
-                    {t.portfolio.source}
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Designed visual: the AI pipeline, instead of a screenshot we don't have */}
-            <div
-              aria-hidden
-              className="relative min-h-[260px] bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-8 sm:p-10 flex items-center"
-            >
-              <div className="absolute inset-0 bg-dots opacity-20" />
-              <ol className="relative w-full space-y-2.5" dir="ltr">
-                {pipeline.map((stage, i) => (
-                  <li
-                    key={stage}
-                    className="flex items-center gap-3 rounded-xl bg-white/12 border border-white/20 backdrop-blur px-4 py-2.5 text-sm font-medium text-white"
-                    style={{ marginInlineStart: `${i % 2 === 0 ? 0 : 20}px` }}
-                  >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20 text-[11px] font-mono">
-                      {i + 1}
-                    </span>
-                    {stage}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </motion.article>
-        )}
-
-        {/* Filter + grid */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-500">{l.moreWork}</h3>
-          <div
-            className={`flex flex-wrap gap-1 p-1 rounded-full border ${
-              isDarkMode ? "bg-[#131316] border-[#26262c]" : "bg-white border-[#e6e6df]"
-            }`}
-          >
-            {["All", "Full Stack", "Web Apps", "Mobile Apps"].map((cat, idx) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  activeCategory === cat
-                    ? "bg-indigo-600 dark:bg-indigo-400 text-white dark:text-neutral-950"
-                    : isDarkMode
-                      ? "text-neutral-400 hover:text-white"
-                      : "text-neutral-600 hover:text-neutral-900"
-                }`}
-              >
-                {t.portfolio.categories[idx] || cat}
-              </button>
-            ))}
+        <div className="mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span className="text-xs font-mono text-teal-700 dark:text-teal-300 font-semibold tracking-wider uppercase block mb-2">
+              {t.portfolio.tag}
+            </span>
+            <h2 className="font-display text-4xl sm:text-6xl tracking-tight">{t.portfolio.title}</h2>
           </div>
+          <span className="hidden md:inline-flex items-center gap-2 text-xs font-mono text-neutral-500">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse" />
+            {l.scroll}
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {filtered.map((p, i) => renderCard(p, i))}
+        <div ref={stackRef}>
+          {projects.map((p, i) => (
+            <StackCard
+              key={p.id}
+              project={p}
+              index={i}
+              total={projects.length}
+              progress={scrollYProgress}
+              onPlayStore={showPlayStore}
+            />
+          ))}
         </div>
       </div>
     </section>

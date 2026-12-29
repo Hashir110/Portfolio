@@ -10,13 +10,13 @@
   --surface-muted: #f1f1ec;
   --line: #e6e6df;
   --muted-text: #5b5b66;
-  --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.1);
   --accent-contrast: #ffffff;
-  --ring: #4f46e5;
+  --ring: #0f766e;
 
   /* Used by the ui/* components (shadcn-style tokens) */
-  --primary: #4f46e5;
+  --primary: #0f766e;
   --primary-foreground: #ffffff;
   --secondary: #f1f1ec;
   --secondary-foreground: #14141a;
@@ -37,12 +37,12 @@
   --surface-muted: #1a1a1f;
   --line: #26262c;
   --muted-text: #a1a1aa;
-  --accent: #818cf8;
-  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent: #2dd4bf;
+  --accent-soft: rgba(45, 212, 191, 0.14);
   --accent-contrast: #0a0a0b;
-  --ring: #818cf8;
+  --ring: #2dd4bf;
 
-  --primary: #818cf8;
+  --primary: #2dd4bf;
   --primary-foreground: #0a0a0b;
   --secondary: #1a1a1f;
   --secondary-foreground: #f4f4f5;
@@ -56,17 +56,11 @@
   --destructive-foreground: #0a0a0b;
 }
 
-@theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-serif, Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), ui-serif, Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-family: inherit;
+    font-weight: 800;
+    letter-spacing: -0.025em;
   }
 
   .text-accent {
@@ -83,14 +77,14 @@
   }
 
   .text-gradient-accent {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #db2777 100%);
+    background: linear-gradient(135deg, #0f766e 0%, #059669 55%, #0891b2 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .dark .text-gradient-accent {
-    background: linear-gradient(135deg, #a5b4fc 0%, #c4b5fd 60%, #f9a8d4 100%);
+    background: linear-gradient(135deg, #5eead4 0%, #6ee7b7 55%, #67e8f9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -111,11 +105,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgba(20, 184, 166, 0.3);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.6);
+  background: rgba(20, 184, 166, 0.6);
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -126,15 +120,15 @@
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.4);
+  background: rgba(20, 184, 166, 0.4);
   border-radius: 9999px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.8);
+  background: rgba(20, 184, 166, 0.8);
 }
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(99, 102, 241, 0.4) transparent;
+  scrollbar-color: rgba(20, 184, 166, 0.4) transparent;
 }
 
 html {
@@ -150,6 +144,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
 
