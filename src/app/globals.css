@@ -153,6 +153,13 @@ body {
   }
 }
 
+/* Visible keyboard focus everywhere, without showing rings on mouse clicks */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 ::selection {
   background: var(--accent-soft);
   color: var(--accent);

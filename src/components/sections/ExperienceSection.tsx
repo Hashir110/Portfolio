@@ -26,7 +26,7 @@ export function ExperienceSection() {
 
   return (
     <section className={`py-24 px-6 border-b ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}>
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <div className="mb-14">
           <span className="text-xs font-mono text-indigo-600 dark:text-indigo-300 font-semibold tracking-wider uppercase block mb-2">
             {t.experience.tag}
@@ -34,7 +34,7 @@ export function ExperienceSection() {
           <h2 className="font-display text-4xl sm:text-5xl tracking-tight">{t.experience.title}</h2>
         </div>
 
-        <ol className={`relative ltr:border-l rtl:border-r ${themeStyles.border} ltr:ml-3 rtl:mr-3 space-y-10`}>
+        <ol className={`relative max-w-3xl ltr:border-l rtl:border-r ${themeStyles.border} ltr:ml-3 rtl:mr-3 space-y-10`}>
           {t.experience.roles.map((exp, idx) => (
             <motion.li
               key={idx}

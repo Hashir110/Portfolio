@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteProvider, SiteContainer } from "@/context/site-context";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -158,9 +159,16 @@ export default function RootLayout({
       <body className="font-sans">
         <SiteProvider>
           <SiteContainer>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-indigo-600 focus:text-white focus:text-sm focus:font-semibold"
+            >
+              Skip to content
+            </a>
             <SiteHeader />
-            {children}
+            <div id="main">{children}</div>
             <SiteFooter />
+            <MobileCtaBar />
           </SiteContainer>
         </SiteProvider>
       </body>

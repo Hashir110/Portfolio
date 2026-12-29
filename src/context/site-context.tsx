@@ -63,6 +63,14 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  // Keep <html lang/dir> in step with the chosen language so RTL (ar, ur) and
+  // screen readers work; the rtl: Tailwind variants depend on this.
+  useEffect(() => {
+    const info = languages.find((l) => l.code === lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = info?.dir ?? "ltr";
+  }, [lang]);
+
   const toggleTheme = () => {
     const newTheme = !isDarkMode;
     setIsDarkMode(newTheme);

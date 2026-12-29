@@ -25,6 +25,7 @@ Muhammad Hashir is a Full Stack Software Engineer based in Hyderabad, Sindh, Pak
 - Frontend Developer Intern at Zetsol Technologies (3 Months): Developed Zetsol's official corporate web application, promotional landing pages, and administrative portal components.
 
 ## Featured Projects
+- [Quick Resume Ready](https://mhhashir.me/work/quick-resume-ready): Chrome extension and Next.js dashboard that turns any job posting into a tailored cover letter and resume with an evidence-grounded, multi-stage AI pipeline. Live: https://quick-resume-ready.vercel.app, source: https://github.com/Hashir110/Resume-extension
 - [Rozi Web Application](https://mhhashir.me/projects#rozi): Comprehensive service provider marketplace featuring real-time appointment booking, provider management, and multi-gateway payment integration.
 - [Whiterock Companion App](https://mhhashir.me/projects#whiterock): Cross-platform mobile app engineered for the Whiterock Community, featuring directory lookup, push alerts, and event management.
 - [Listr — Task & Productivity Platform](https://mhhashir.me/projects#listr): Interactive task and list management web application with real-time organization, intuitive workflows, and team productivity tooling.
