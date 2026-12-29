@@ -172,7 +172,21 @@ function StackCard({ project, index, total, progress, onPlayStore }: StackCardPr
             project.image ? "items-center" : "items-stretch"
           }`}
         >
-          {project.image ? (
+          {project.mockup && project.image ? (
+            <Link
+              href={`/work/${project.slug}`}
+              aria-label={copy.title}
+              className="relative block w-full overflow-hidden rounded-2xl bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-600 p-4 sm:p-7"
+            >
+              <div className="absolute inset-0 bg-dots opacity-20" />
+              <img
+                src={project.image}
+                alt={copy.title}
+                loading="lazy"
+                className="relative block w-full h-auto rounded-[14px] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+            </Link>
+          ) : project.image ? (
             <Link
               href={`/work/${project.slug}`}
               aria-label={copy.title}

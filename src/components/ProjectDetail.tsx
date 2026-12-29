@@ -75,7 +75,18 @@ export function ProjectDetail({ project }: { project: ProjectItem }) {
             )}
           </div>
 
-          {project.image && (
+          {project.image && project.mockup && (
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-600 p-4 sm:p-10 mb-10">
+              <div className="absolute inset-0 bg-dots opacity-20" />
+              <img
+                src={project.image}
+                alt={copy.title}
+                className="relative block w-full h-auto rounded-[14px] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.55)]"
+              />
+            </div>
+          )}
+
+          {project.image && !project.mockup && (
             <div
               className={`rounded-3xl border overflow-hidden mb-10 ${
                 isDarkMode ? "border-[#26262c] bg-[#131316]" : "border-[#e6e6df] bg-white shadow-sm"

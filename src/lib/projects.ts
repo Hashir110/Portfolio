@@ -5,6 +5,8 @@ export interface ProjectItem {
   slug: string;
   category: "Full Stack" | "Web Apps" | "Mobile Apps";
   image?: string;
+  /** image already has its own window frame; render it bare */
+  mockup?: boolean;
   tags: string[];
   liveUrl?: string;
   codeUrl?: string;
@@ -109,6 +111,8 @@ export const projects: ProjectItem[] = [
     id: "quickresume",
     slug: "quick-resume-ready",
     category: "Full Stack",
+    image: "/mockups/quick-resume-ready.png",
+    mockup: true,
     tags: ["Next.js", "Chrome Extension (MV3)", "Prisma", "PostgreSQL", "Gemini / OpenAI"],
     liveUrl: "https://quick-resume-ready.vercel.app",
     codeUrl: "https://github.com/Hashir110/Resume-extension",
@@ -118,6 +122,8 @@ export const projects: ProjectItem[] = [
     id: "asaanpos",
     slug: "asaan-pos",
     category: "Full Stack",
+    image: "/mockups/asaan-pos.png",
+    mockup: true,
     tags: ["Next.js", "React 19", "TypeScript", "Firebase", "PWA", "Offline-first", "Urdu / English"],
     liveUrl: "https://eman-traders.vercel.app/",
     isPrivate: true,
