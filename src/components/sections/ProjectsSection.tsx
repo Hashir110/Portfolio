@@ -268,7 +268,7 @@ export function ProjectsSection() {
       {toast && (
         <div
           role="status"
-          className="fixed top-24 right-6 sm:right-8 z-[100] max-w-md bg-neutral-900 border border-teal-400/50 text-neutral-100 p-4 rounded-2xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300"
+          className="fixed top-24 end-6 sm:end-8 z-[100] max-w-md bg-neutral-900 border border-teal-400/50 text-neutral-100 p-4 rounded-2xl shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-top-4 duration-300"
         >
           <div className="p-2 rounded-lg bg-teal-400/20 text-teal-300 mt-0.5 shrink-0">
             <Smartphone className="w-5 h-5" />

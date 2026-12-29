@@ -53,7 +53,7 @@ export function TestimonialsSection() {
               </div>
 
               <div className="lg:col-span-8">
-                <div className="max-h-48 sm:max-h-56 overflow-y-auto pr-3 custom-scrollbar">
+                <div className="max-h-48 sm:max-h-56 overflow-y-auto pe-3 custom-scrollbar">
                   <p className={`text-base sm:text-lg font-serif italic leading-relaxed whitespace-pre-line ${isDarkMode ? "text-neutral-200" : "text-neutral-800"}`}>
                     {t.testimonials.items[0].quote}
                   </p>
@@ -66,7 +66,7 @@ export function TestimonialsSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Card 2: Muhammad Salman Shaikh */}
             <div className={`p-8 rounded-3xl ${themeStyles.testimonialBg} relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[300px] space-y-6 transition-all duration-300`}>
-              <div className="max-h-44 overflow-y-auto pr-2 custom-scrollbar relative z-10">
+              <div className="max-h-44 overflow-y-auto pe-2 custom-scrollbar relative z-10">
                 <p className={`text-sm sm:text-base font-serif italic leading-relaxed whitespace-pre-line ${isDarkMode ? "text-neutral-200" : "text-neutral-800"}`}>
                   {t.testimonials.items[1].quote}
                 </p>
@@ -101,7 +101,7 @@ export function TestimonialsSection() {
 
             {/* Card 3: Aeiyan Khan */}
             <div className={`p-8 rounded-3xl ${themeStyles.testimonialBg} relative overflow-hidden flex flex-col justify-between min-h-[280px] sm:min-h-[300px] space-y-6 transition-all duration-300`}>
-              <div className="max-h-44 overflow-y-auto pr-2 custom-scrollbar relative z-10">
+              <div className="max-h-44 overflow-y-auto pe-2 custom-scrollbar relative z-10">
                 <p className={`text-sm sm:text-base font-serif italic leading-relaxed whitespace-pre-line ${isDarkMode ? "text-neutral-200" : "text-neutral-800"}`}>
                   {t.testimonials.items[2].quote}
                 </p>

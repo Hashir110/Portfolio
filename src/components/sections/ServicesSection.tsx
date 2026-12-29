@@ -17,7 +17,14 @@ import { useSite, useThemeStyles } from "@/context/site-context";
 type ServiceKey = "web" | "mobile" | "backend" | "ai";
 
 export function ServicesSection() {
-  const { isDarkMode, t } = useSite();
+  const { isDarkMode, t, lang } = useSite();
+  const modalLabels = {
+    en: { breakdown: "SERVICE BREAKDOWN", deliverables: "Key Deliverables", close: "Close" },
+    es: { breakdown: "DETALLE DEL SERVICIO", deliverables: "Entregables clave", close: "Cerrar" },
+    de: { breakdown: "LEISTUNGSÜBERSICHT", deliverables: "Wichtige Ergebnisse", close: "Schließen" },
+    ar: { breakdown: "تفاصيل الخدمة", deliverables: "أبرز المخرجات", close: "إغلاق" },
+    ur: { breakdown: "سروس کی تفصیل", deliverables: "اہم ڈیلیوریبلز", close: "بند کریں" },
+  }[lang as "en" | "es" | "de" | "ar" | "ur"] ?? { breakdown: "SERVICE BREAKDOWN", deliverables: "Key Deliverables", close: "Close" };
   const themeStyles = useThemeStyles(isDarkMode);
   const [activeModal, setActiveModal] = useState<ServiceKey | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -104,7 +111,7 @@ export function ServicesSection() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 pt-2 border-t border-neutral-500/20">
               <span>{t.services.web.action}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform rtl:rotate-180" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 transition-transform rtl:rotate-180" />
             </div>
           </div>
 
@@ -132,7 +139,7 @@ export function ServicesSection() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 pt-2 border-t border-neutral-500/20">
               <span>{t.services.mobile.action}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform rtl:rotate-180" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 transition-transform rtl:rotate-180" />
             </div>
           </div>
 
@@ -160,7 +167,7 @@ export function ServicesSection() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 pt-2 border-t border-neutral-500/20">
               <span>{t.services.backend.action || t.services.web.action}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform rtl:rotate-180" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 transition-transform rtl:rotate-180" />
             </div>
           </div>
 
@@ -188,7 +195,7 @@ export function ServicesSection() {
             </div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300 pt-2 border-t border-neutral-500/20">
               <span>{t.services.ai.action || t.services.web.action}</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform rtl:rotate-180" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 transition-transform rtl:rotate-180" />
             </div>
           </div>
         </div>
@@ -208,18 +215,18 @@ export function ServicesSection() {
           >
             <button
               onClick={() => setActiveModal(null)}
-              className="absolute top-6 right-6 p-2 rounded-xl hover:bg-neutral-800/80 text-neutral-400 hover:text-white cursor-pointer transition-colors"
+              className="absolute top-4 end-4 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-900 dark:hover:text-white cursor-pointer transition-colors"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 pe-10">
               <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-300">
                 <Zap className="w-5 h-5" />
               </div>
               <div>
-                <span className="font-mono text-xs font-bold text-teal-700 dark:text-teal-300 uppercase tracking-widest block">SERVICE BREAKDOWN</span>
+                <span className="font-mono text-xs font-bold text-teal-700 dark:text-teal-300 uppercase tracking-widest block">{modalLabels.breakdown}</span>
                 <h3 className="text-xl font-bold text-teal-700 dark:text-teal-300">{currentModal.title}</h3>
               </div>
             </div>
@@ -230,7 +237,7 @@ export function ServicesSection() {
               <div className={`p-4 rounded-xl border space-y-3 ${
                 isDarkMode ? "bg-neutral-950/60 border-neutral-800" : "bg-neutral-50 border-neutral-200"
               }`}>
-                <span className="text-xs font-mono font-bold tracking-wider text-teal-700 dark:text-teal-300 uppercase block">Key Deliverables</span>
+                <span className="text-xs font-mono font-bold tracking-wider text-teal-700 dark:text-teal-300 uppercase block">{modalLabels.deliverables}</span>
                 <ul className="space-y-2 text-xs font-medium">
                   {(currentModal.points || []).map((pt, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
@@ -256,7 +263,7 @@ export function ServicesSection() {
                   isDarkMode ? "border-neutral-700 hover:border-neutral-500 text-neutral-300" : "border-neutral-300 hover:border-neutral-400 text-neutral-700"
                 }`}
               >
-                Close
+                {modalLabels.close}
               </button>
             </div>
           </div>
