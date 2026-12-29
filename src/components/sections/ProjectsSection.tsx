@@ -15,6 +15,7 @@ import { useSite, useThemeStyles } from "@/context/site-context";
 import { projects, type ProjectItem } from "@/lib/projects";
 import { useProjectCopy } from "@/lib/use-project-copy";
 import { caseStudyContent } from "@/components/sections/CaseStudySection";
+import { QuickResumeDemo } from "@/components/QuickResumeDemo";
 import type { Language } from "@/lib/translations";
 
 const labels: Record<Language, { featured: string; readCase: string; details: string; scroll: string }> = {
@@ -166,7 +167,11 @@ function StackCard({ project, index, total, progress, onPlayStore }: StackCardPr
         </div>
 
         {/* Visual */}
-        <div className="relative md:col-span-7 p-4 sm:p-6 md:p-8 md:ltr:pl-0 md:rtl:pr-0 flex items-center">
+        <div
+          className={`relative md:col-span-7 p-4 sm:p-6 md:p-8 md:ltr:pl-0 md:rtl:pr-0 flex ${
+            project.image ? "items-center" : "items-stretch"
+          }`}
+        >
           {project.image ? (
             <Link
               href={`/work/${project.slug}`}
@@ -198,6 +203,8 @@ function StackCard({ project, index, total, progress, onPlayStore }: StackCardPr
                 />
               </div>
             </Link>
+          ) : project.featured ? (
+            <QuickResumeDemo />
           ) : (
             <div
               aria-hidden
