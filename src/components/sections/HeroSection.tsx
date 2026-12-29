@@ -46,7 +46,7 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
 
   return (
     <section
-      className={`relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-24 lg:pb-28 border-b ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}
+      className={`relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-36 pb-20 sm:pt-44 lg:pt-60 lg:pb-28 border-b ${themeStyles.border} ${themeStyles.background} ${themeStyles.text}`}
     >
       {/* Decorative backdrop: dotted grid fading out + soft indigo glow */}
       <div
@@ -57,6 +57,22 @@ export function HeroSection({ showVideoIntro = false }: HeroSectionProps) {
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full bg-teal-500/15 blur-3xl"
       />
+
+      {/* Name as a background wordmark, so a visitor knows whose portfolio this is at a glance */}
+      <motion.div
+        aria-hidden
+        dir="ltr"
+        {...(reduceMotion
+          ? {}
+          : {
+              initial: { opacity: 0, y: -16 },
+              animate: { opacity: 1, y: 0 },
+              transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+            })}
+        className="pointer-events-none select-none absolute inset-x-0 top-20 sm:top-24 text-center whitespace-nowrap font-black uppercase leading-none tracking-tighter text-[8.4vw] bg-gradient-to-b from-teal-700/55 to-teal-700/5 dark:from-teal-300/50 dark:to-teal-300/5 bg-clip-text text-transparent"
+      >
+        Muhammad Hashir
+      </motion.div>
 
       <div className="relative max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">

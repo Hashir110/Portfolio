@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { TechMarquee } from "@/components/TechMarquee";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
@@ -48,6 +49,7 @@ export default function HomePage() {
     <>
       <div id="about">
         <HeroSection />
+        <TechMarquee />
       </div>
       <div id="services">
         <ServicesSection />

@@ -87,26 +87,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Tech ticker */}
-          <div
-            aria-hidden
-            className="mb-14 overflow-hidden border-y border-white/10 py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-            dir="ltr"
-          >
-            <div className="flex w-max animate-marquee gap-10 text-sm font-mono text-neutral-400">
-              {[...Array(2)].flatMap((_, rep) =>
-                ["React", "Next.js", "TypeScript", "NestJS", "Node.js", "PostgreSQL", "Prisma", "React Native", "Expo", "Tailwind CSS", "AI / LLMs"].map(
-                  (item) => (
-                    <span key={`${rep}-${item}`} className="flex items-center gap-10 whitespace-nowrap">
-                      {item}
-                      <span className="text-teal-400">✦</span>
-                    </span>
-                  )
-                )
-              )}
-            </div>
-          </div>
-
           {/* Top Multi-Column Footer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-neutral-800/80">
             
@@ -288,15 +268,6 @@ export function SiteFooter() {
               <span>•</span>
               <Link href="/accessibility" className="hover:text-white transition-colors">{t.footer.accessibility}</Link>
             </div>
-          </div>
-
-          {/* Oversized wordmark, purely decorative */}
-          <div
-            aria-hidden
-            dir="ltr"
-            className="mt-10 select-none text-center font-black uppercase leading-[0.85] tracking-tighter whitespace-nowrap text-[8.6vw] bg-gradient-to-b from-white/25 to-transparent bg-clip-text text-transparent"
-          >
-            Muhammad Hashir
           </div>
 
         </div>
