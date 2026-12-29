@@ -94,9 +94,9 @@ export function SiteFooter() {
             <div className="lg:col-span-4 space-y-5">
               <Link href="/" className="inline-flex items-center gap-2.5 group">
                 <img
-                  src="/logo.jpg"
+                  src="/logo.png"
                   alt="Muhammad Hashir Logo"
-                  className="h-10 w-auto object-contain rounded-lg"
+                  className="h-10 w-10 object-contain"
                 />
                 <span className="font-bold text-lg text-white group-hover:text-teal-400 transition-colors">
                   Muhammad Hashir

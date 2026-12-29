@@ -96,7 +96,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2.5 flex-shrink-0 hover:opacity-80 transition-opacity"
         >
-          <img src="/logo.jpg" alt="Muhammad Hashir logo" className="h-8 w-auto object-contain rounded" />
+          <img src="/logo.png" alt="Muhammad Hashir logo" className="h-9 w-9 object-contain" />
           <span className="font-display text-xl whitespace-nowrap">Muhammad Hashir</span>
         </Link>
 
